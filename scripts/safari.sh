@@ -18,7 +18,7 @@ xcodebuild -project safari/Productivo/Productivo.xcodeproj -scheme Productivo -c
 test -d safari/build/Build/Products/Release/Productivo.app
 
 mkdir -p ~/Applications
-osascript -e 'quit app "Productivo"' 2>/dev/null || true
+osascript -e 'quit app "Productivo"' 2>/dev/null && sleep 1 || true
 rm -rf ~/Applications/Productivo.app
 cp -R safari/build/Build/Products/Release/Productivo.app ~/Applications/
 open ~/Applications/Productivo.app
