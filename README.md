@@ -17,11 +17,13 @@ A Safari (and Chrome) extension that blocks short-form and feed content while le
 3. Everything else goes to TypeSafe Jev with the state `[Title]. Posted by [Creator]` and your questions. The video is blocked when any block rule matches (for example `format` is `tv_or_movie_clip` or `youtube_slop` at 50% or more). Verdicts are cached per video.
 4. With no TypeSafe key, or if Jev can't be reached, a built-in list of title patterns decides ("best moments", "S03E12", "being iconic for 10 minutes", etc.).
 
-**Time limits:** YouTube gets 60 minutes a day by default, counted only while a video is playing in a visible tab. Reddit, Instagram and Facebook can have limits too (counted while the site is open and in front); they're off by default. A warning appears 5 minutes before the limit, and the site is blocked for the rest of the day once it's used up. Optional **quiet hours** block all four sites between two times (e.g. 23:00 to 07:00).
+**Links from outside YouTube:** a video opened straight from a link outside YouTube (Messages, Slack, email, Google, a pasted URL) plays without the video check. Videos you click on to from there are checked as usual. Shorts are still blocked, and quiet hours still apply.
+
+**Quiet hours:** optionally block all four sites between two times (e.g. 23:00 to 07:00).
 
 **Reels:** a reel opened from a link plays, but scrolling to a second reel in the same tab is blocked. There is also a daily cap (5 by default).
 
-**Cooling-off period:** changes that make the rules stricter apply immediately. Changes that loosen them (removing a blocked channel, allowing recommendations, raising or removing a time limit, changing quiet hours, raising the reel cap, removing the TypeSafe key, any edit to the Jev questions, rules or state template) wait 24 hours.
+**Cooling-off period:** changes that make the rules stricter apply immediately. Changes that loosen them (removing a blocked channel, allowing recommendations, changing or removing quiet hours, raising the reel cap, removing the TypeSafe key, any edit to the Jev questions, rules or state template) wait 24 hours.
 
 ## Setup
 

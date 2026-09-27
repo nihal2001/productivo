@@ -7,7 +7,6 @@ const BOOLS = ["jevPaused", "allowSubscriptionsFeed", "allowRecommendations"];
 const NUMS = ["dailyReelLimit", "minVideoSeconds"];
 const TEXTS = ["jevKey", "stateTemplate"];
 const JSONS = ["jevQuestions", "jevRules"];
-const SITES = ["youtube", "reddit", "instagram", "facebook"];
 
 const LABELS = {
   jevKey: "TypeSafe API key",
@@ -21,7 +20,6 @@ const LABELS = {
   allowSubscriptionsFeed: "Subscriptions feed",
   allowRecommendations: "YouTube recommendations",
   dailyReelLimit: "Daily reel limit",
-  dailyLimits: "Daily time limits",
   quietHours: "Quiet hours",
   minVideoSeconds: "Minimum video length",
 };
@@ -35,7 +33,6 @@ function fill(settings) {
   for (const k of NUMS) $(k).value = settings[k];
   for (const k of TEXTS) $(k).value = settings[k];
   for (const k of JSONS) $(k).value = JSON.stringify(settings[k], null, 2);
-  for (const site of SITES) $(`limit-${site}`).value = settings.dailyLimits?.[site] ?? 0;
   $("quiet-from").value = settings.quietHours?.from ?? "";
   $("quiet-to").value = settings.quietHours?.to ?? "";
   validateJson();
@@ -61,7 +58,6 @@ function read() {
   for (const k of BOOLS) out[k] = $(k).checked;
   for (const k of NUMS) out[k] = Math.max(0, parseInt($(k).value, 10) || 0);
   for (const k of TEXTS) out[k] = $(k).value.trim();
-  out.dailyLimits = Object.fromEntries(SITES.map((site) => [site, Math.max(0, parseInt($(`limit-${site}`).value, 10) || 0)]));
   const from = $("quiet-from").value;
   const to = $("quiet-to").value;
   out.quietHours = from && to ? { from, to } : { from: "", to: "" };

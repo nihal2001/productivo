@@ -1,4 +1,3 @@
-import { SITE_NAMES } from "./limits.js";
 import { fillTemplate, parseQuestions, parseRules, callJev, renderResult, renderError, el } from "./jev.js";
 
 const api = globalThis.browser ?? globalThis.chrome;
@@ -23,21 +22,6 @@ function renderToday(settings, stats, today) {
   $("s-blocked").textContent = Object.values(day.blocked).reduce((a, b) => a + b, 0);
   $("s-videos").textContent = day.videosBlocked;
   $("s-reels").textContent = `${day.reels}/${settings.dailyReelLimit}`;
-
-  const usage = $("usage");
-  usage.replaceChildren();
-  for (const [site, name] of Object.entries(SITE_NAMES)) {
-    const usedMin = Math.floor((day.time?.[site] ?? 0) / 60);
-    const limit = settings.dailyLimits?.[site] ?? 0;
-    if (!limit && !usedMin) continue;
-    const li = el("li");
-    const track = el("div", "track");
-    const fill = el("div", `fill${limit && usedMin >= limit ? " over" : ""}`);
-    fill.style.width = limit ? `${Math.min(100, (usedMin / limit) * 100)}%` : "0%";
-    track.append(fill);
-    li.append(el("span", null, name), track, el("span", "amount", limit ? `${usedMin} / ${limit} min` : `${usedMin} min`));
-    usage.append(li);
-  }
 
   const log = $("log");
   log.replaceChildren();

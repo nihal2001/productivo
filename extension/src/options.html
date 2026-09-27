@@ -38,8 +38,6 @@
     .run-body { padding: 10px; }
     .run-state { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
     button.small { padding: 3px 10px; font-size: 12.5px; }
-    .limits { display: grid; grid-template-columns: 120px 120px; gap: 8px 12px; align-items: center; margin-bottom: 14px; }
-    .limits label { margin: 0; font-weight: 400; }
     input[type="time"] { width: auto; }
   </style>
 </head>
@@ -113,16 +111,9 @@
     </section>
 
     <section class="card">
-      <h2>Time limits</h2>
-      <p class="hint">Minutes a day, 0 for no limit. YouTube counts only while a video is playing; the others count while the site is open and in front. You get a warning 5 minutes before. Resets at midnight.</p>
-      <div class="limits">
-        <label for="limit-youtube">YouTube</label><input type="number" id="limit-youtube" min="0" step="5">
-        <label for="limit-reddit">Reddit</label><input type="number" id="limit-reddit" min="0" step="5">
-        <label for="limit-instagram">Instagram</label><input type="number" id="limit-instagram" min="0" step="5">
-        <label for="limit-facebook">Facebook</label><input type="number" id="limit-facebook" min="0" step="5">
-      </div>
+      <h2>Quiet hours</h2>
       <div class="field">
-        <label>Quiet hours</label>
+        <label>Block all four sites between</label>
         <div class="row">
           <input type="time" id="quiet-from"> <span class="muted">to</span> <input type="time" id="quiet-to">
           <button id="quiet-clear" class="small" type="button">Clear</button>
