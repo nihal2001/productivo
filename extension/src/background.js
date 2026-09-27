@@ -138,6 +138,8 @@ async function handle(msg, sender) {
     }
     case "saveSettings":
       return saveSettings(msg.settings);
+    case "videoMeta":
+      return fetchVideoMeta(msg.videoId);
     case "videoInfo": {
       const { verdicts = {} } = await api.storage.local.get("verdicts");
       return verdicts[msg.videoId] ?? null;
@@ -153,13 +155,48 @@ async function handle(msg, sender) {
       await api.storage.local.set({ verdicts });
       return true;
     }
+    case "openLab":
+      return openLab(msg.videoId);
     case "clearVerdicts":
       await api.storage.local.set({ verdicts: {} });
       return true;
   }
 }
 
+// ---------- Jev Lab (testing mode) ----------
+
+function watchVideoId(url) {
+  try {
+    const u = new URL(url);
+    return /(^|\.)youtube\.com$/.test(u.hostname) && u.pathname === "/watch" ? u.searchParams.get("v") : null;
+  } catch {
+    return null;
+  }
+}
+
+// Reuses an open Lab tab when there is one, otherwise opens a new one.
+async function openLab(videoId) {
+  const labUrl = api.runtime.getURL("lab.html");
+  const tabs = await api.tabs.query({});
+  const existing = tabs.find((t) => t.url?.startsWith(labUrl));
+  if (existing) {
+    await api.tabs.update(existing.id, { active: true });
+    if (existing.windowId != null) api.windows?.update(existing.windowId, { focused: true });
+    if (videoId) api.runtime.sendMessage({ type: "labOpenVideo", videoId }).catch(() => {});
+    return true;
+  }
+  await api.tabs.create({ url: videoId ? `${labUrl}?v=${encodeURIComponent(videoId)}&run=1` : labUrl });
+  return true;
+}
+
+api.commands?.onCommand.addListener(async (command) => {
+  if (command !== "jev-test") return;
+  const [tab] = await api.tabs.query({ active: true, currentWindow: true });
+  openLab(watchVideoId(tab?.url ?? ""));
+});
+
 api.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+  if (msg.type === "labOpenVideo") return false; // meant for the Lab page
   handle(msg, sender).then(sendResponse, (e) => {
     console.error("[productivo]", e);
     sendResponse({ action: "allow", error: String(e) });

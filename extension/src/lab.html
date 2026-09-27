@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jev Lab</title>
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="lab.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Jev Lab</h1>
+      <p class="muted">Try questions against YouTube videos. Nothing here affects blocking.</p>
+    </div>
+    <details class="key">
+      <summary id="key-summary">TypeSafe API key</summary>
+      <input type="password" id="key" autocomplete="off" placeholder="Paste your key">
+      <p class="hint">Stored in this browser's extension storage only.</p>
+    </details>
+  </header>
+
+  <main>
+    <section class="col edit">
+      <div class="field">
+        <label for="video">Video</label>
+        <div class="row">
+          <input type="text" id="video" placeholder="YouTube URL or video ID">
+          <button id="load">Load</button>
+        </div>
+        <p class="hint" id="video-hint"></p>
+      </div>
+
+      <div class="field">
+        <label for="template">State template</label>
+        <input type="text" id="template">
+        <p class="hint">[Title] and [Creator] are filled in from the video.</p>
+      </div>
+
+      <div class="field">
+        <label for="state">State sent to Jev</label>
+        <textarea id="state" rows="3"></textarea>
+      </div>
+
+      <div class="run-row">
+        <button id="run" class="primary">Run</button>
+        <span class="hint">⌘ Enter</span>
+        <span id="run-status" class="muted"></span>
+      </div>
+
+      <div class="field grow">
+        <div class="label-row">
+          <label for="questions">Questions</label>
+          <span id="json-status" class="hint"></span>
+          <button id="reset-questions" class="small">Reset</button>
+        </div>
+        <textarea id="questions" spellcheck="false"></textarea>
+      </div>
+
+    </section>
+
+    <section class="col results">
+      <div id="result" class="card empty">
+        <p class="muted">Load a video and press Run.</p>
+      </div>
+
+      <div class="history-head">
+        <h2>Runs</h2>
+        <button id="clear-history" class="small">Clear</button>
+      </div>
+      <div id="history"></div>
+    </section>
+  </main>
+  <script src="lab.js"></script>
+</body>
+</html>

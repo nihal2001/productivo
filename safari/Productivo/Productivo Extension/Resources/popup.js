@@ -38,6 +38,12 @@
     const url = new URL(tab.url);
     const videoId = /youtube\.com$/.test(url.hostname) && url.pathname === "/watch" && url.searchParams.get("v");
     if (!videoId) return;
+    const test = document.getElementById("jev-test");
+    test.hidden = false;
+    test.addEventListener("click", async () => {
+      await api.runtime.sendMessage({ type: "openLab", videoId });
+      window.close();
+    });
     const info = await api.runtime.sendMessage({ type: "videoInfo", videoId });
     if (!info?.channelId) return;
     const btn = document.getElementById("block-channel");
@@ -49,6 +55,10 @@
       window.close();
     });
   }
+  document.getElementById("open-lab").addEventListener("click", async () => {
+    await api.runtime.sendMessage({ type: "openLab" });
+    window.close();
+  });
   render();
   channelButton();
 })();

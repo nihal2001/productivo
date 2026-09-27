@@ -33,7 +33,8 @@
     "*://*.reddit.com/*",
     "*://*.instagram.com/*",
     "*://*.facebook.com/*",
-    "https://api.anthropic.com/*"
+    "https://api.anthropic.com/*",
+    "https://api.typesafe.ai/*"
   ],
   "content_scripts": [
     {
@@ -66,5 +67,14 @@
         "*://*.facebook.com/*"
       ]
     }
-  ]
+  ],
+  "commands": {
+    "jev-test": {
+      "suggested_key": {
+        "default": "Alt+Shift+J",
+        "mac": "Alt+Shift+J"
+      },
+      "description": "Test the current YouTube video in Jev Lab"
+    }
+  }
 }

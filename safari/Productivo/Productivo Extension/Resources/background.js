@@ -14515,6 +14515,8 @@ ${meta.description || "(none)"}`
       }
       case "saveSettings":
         return saveSettings(msg.settings);
+      case "videoMeta":
+        return fetchVideoMeta(msg.videoId);
       case "videoInfo": {
         const { verdicts = {} } = await api2.storage.local.get("verdicts");
         return verdicts[msg.videoId] ?? null;
@@ -14529,12 +14531,42 @@ ${meta.description || "(none)"}`
         await api2.storage.local.set({ verdicts });
         return true;
       }
+      case "openLab":
+        return openLab(msg.videoId);
       case "clearVerdicts":
         await api2.storage.local.set({ verdicts: {} });
         return true;
     }
   }
+  function watchVideoId(url) {
+    try {
+      const u = new URL(url);
+      return /(^|\.)youtube\.com$/.test(u.hostname) && u.pathname === "/watch" ? u.searchParams.get("v") : null;
+    } catch {
+      return null;
+    }
+  }
+  async function openLab(videoId) {
+    const labUrl = api2.runtime.getURL("lab.html");
+    const tabs = await api2.tabs.query({});
+    const existing = tabs.find((t) => t.url?.startsWith(labUrl));
+    if (existing) {
+      await api2.tabs.update(existing.id, { active: true });
+      if (existing.windowId != null) api2.windows?.update(existing.windowId, { focused: true });
+      if (videoId) api2.runtime.sendMessage({ type: "labOpenVideo", videoId }).catch(() => {
+      });
+      return true;
+    }
+    await api2.tabs.create({ url: videoId ? `${labUrl}?v=${encodeURIComponent(videoId)}&run=1` : labUrl });
+    return true;
+  }
+  api2.commands?.onCommand.addListener(async (command) => {
+    if (command !== "jev-test") return;
+    const [tab] = await api2.tabs.query({ active: true, currentWindow: true });
+    openLab(watchVideoId(tab?.url ?? ""));
+  });
   api2.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+    if (msg.type === "labOpenVideo") return false;
     handle(msg, sender).then(sendResponse, (e) => {
       console.error("[productivo]", e);
       sendResponse({ action: "allow", error: String(e) });

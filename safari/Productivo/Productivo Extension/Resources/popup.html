@@ -20,6 +20,8 @@
     .tag { font-size: 11px; font-weight: 600; margin-right: 4px; }
     .tag.block { color: var(--danger); }
     .tag.allow { color: var(--accent); }
+    .lab { display: flex; gap: 8px; margin-bottom: 8px; }
+    .lab button { flex: 1; }
     #channel { margin-bottom: 4px; }
     #channel button { width: 100%; }
     footer { margin-top: 14px; display: flex; justify-content: flex-end; }
@@ -34,6 +36,10 @@
     <div class="stat"><b id="s-blocked">0</b><span>pages blocked</span></div>
     <div class="stat"><b id="s-videos">0</b><span>videos blocked</span></div>
     <div class="stat"><b id="s-reels">0</b><span>reels used</span></div>
+  </div>
+  <div id="lab" class="lab">
+    <button id="jev-test" class="primary" hidden>Test this video with Jev</button>
+    <button id="open-lab">Open Jev Lab</button>
   </div>
   <div id="channel" hidden><button id="block-channel" class="danger"></button></div>
   <h2>Recent</h2>
