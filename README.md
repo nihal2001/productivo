@@ -6,7 +6,7 @@ A Safari (and Chrome) extension that blocks short-form and feed content while le
 
 | Site | Allowed | Blocked |
 |---|---|---|
-| YouTube | Search, channels, videos that pass the video check | Shorts (every URL and shelf), home feed, trending/explore, subscriptions feed, up-next sidebar, end screens, autoplay |
+| YouTube | Search, channels, videos that pass the video check, recommendations if you turn them on | Shorts (every URL and shelf), home feed, trending/explore, subscriptions feed, up-next sidebar, end screens, autoplay |
 | Reddit | Single posts, share links, search, messages | Home, r/all, r/popular, subreddit front pages |
 | Instagram | Posts, DMs, profiles, one reel per link | Home feed, Explore, Reels tab, Stories |
 | Facebook | Posts, single videos, Messenger, groups, events, one reel per link | News Feed, Watch, Reels tab, Stories |
@@ -19,7 +19,7 @@ A Safari (and Chrome) extension that blocks short-form and feed content while le
 
 **Reels:** a reel opened from a link plays, but scrolling to a second reel in the same tab is blocked. There is also a daily cap (5 by default).
 
-**Cooling-off period:** changes that make the rules stricter apply immediately. Changes that loosen them (removing a blocked channel, raising the reel cap, removing the TypeSafe key, any edit to the Jev questions, rules or state template) wait 24 hours.
+**Cooling-off period:** changes that make the rules stricter apply immediately. Changes that loosen them (removing a blocked channel, allowing recommendations, raising the reel cap, removing the TypeSafe key, any edit to the Jev questions, rules or state template) wait 24 hours.
 
 ## Setup
 

@@ -89,8 +89,21 @@ document.addEventListener("yt-navigate-finish", () => {
   setTimeout(turnOffAutoplay, 1500);
 });
 
-// A note on the YouTube home page, where the feed is hidden.
 if (site === "youtube") {
+  // "Allow YouTube recommendations" unhides the home feed, up next and end screens (see hide.css).
+  const applySettings = async () => {
+    try {
+      const { settings } = await api.runtime.sendMessage({ type: "getState" });
+      if (settings.allowRecommendations) root.dataset.pvRecs = "";
+      else delete root.dataset.pvRecs;
+    } catch {}
+  };
+  applySettings();
+  api.storage.onChanged.addListener((changes) => {
+    if (changes.settings || changes.pending) applySettings();
+  });
+
+  // A note on the YouTube home page, where the feed is hidden.
   const addNote = () => {
     if (location.pathname !== "/" || document.getElementById("pv-home-note")) return;
     const browse = document.querySelector('ytd-browse[page-subtype="home"]');

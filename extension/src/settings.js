@@ -16,6 +16,7 @@ export const DEFAULTS = {
   allowedChannels: [],
   blockedKeywords: [], // extra title keywords, on top of the built-in list
   allowSubscriptionsFeed: false,
+  allowRecommendations: false, // YouTube home feed, up next and end screens
   dailyReelLimit: 5,
   minVideoSeconds: 61, // anything this short or shorter is treated as a Short
 };
@@ -36,6 +37,7 @@ function loosens(key, oldV, newV) {
     case "allowedChannels":
       return removed(newV, oldV);
     case "allowSubscriptionsFeed":
+    case "allowRecommendations":
       return !oldV && newV;
     case "dailyReelLimit":
       return newV > oldV;

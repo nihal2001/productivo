@@ -3,7 +3,7 @@ import { parseQuestions, parseRules, evaluateRules, renderResult, summary, el } 
 const api = globalThis.browser ?? globalThis.chrome;
 
 const LISTS = ["blockedChannels", "allowedChannels", "blockedKeywords"];
-const BOOLS = ["allowSubscriptionsFeed"];
+const BOOLS = ["allowSubscriptionsFeed", "allowRecommendations"];
 const NUMS = ["dailyReelLimit", "minVideoSeconds"];
 const TEXTS = ["jevKey", "stateTemplate"];
 const JSONS = ["jevQuestions", "jevRules"];
@@ -17,6 +17,7 @@ const LABELS = {
   allowedChannels: "Always-allowed channels",
   blockedKeywords: "Blocked keywords",
   allowSubscriptionsFeed: "Subscriptions feed",
+  allowRecommendations: "YouTube recommendations",
   dailyReelLimit: "Daily reel limit",
   minVideoSeconds: "Minimum video length",
 };
