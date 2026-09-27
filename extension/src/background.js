@@ -1,6 +1,7 @@
 import { evaluate, siteOf } from "./rules.js";
 import { getSettings, getPending, saveSettings } from "./settings.js";
 import { fetchVideoMeta, hardRules, askJev, heuristicVerdict } from "./classifier.js";
+import { checkTimeRules, remainingSeconds } from "./limits.js";
 
 const api = globalThis.browser ?? globalThis.chrome;
 const session = api.storage.session ?? api.storage.local;
@@ -14,6 +15,7 @@ async function bumpStats(mutate) {
   const { stats = {} } = await api.storage.local.get("stats");
   const day = today();
   stats[day] ??= { blocked: {}, videosAllowed: 0, videosBlocked: 0, reels: 0, log: [] };
+  stats[day].time ??= {}; // seconds used per site
   mutate(stats[day]);
   stats[day].log = stats[day].log.slice(-100);
   for (const d of Object.keys(stats).sort().slice(0, -14)) delete stats[d]; // keep two weeks
@@ -105,12 +107,40 @@ async function checkReel(tabId, reelId, settings) {
 
 api.tabs.onRemoved.addListener((tabId) => session.remove(`reel:${tabId}`));
 
+// ---------- time tracking ----------
+
+async function usedToday(site) {
+  const { stats = {} } = await api.storage.local.get("stats");
+  return stats[today()]?.time?.[site] ?? 0;
+}
+
+// Several tabs of the same site can tick at once; count wall-clock time only once.
+const lastTick = new Map();
+
+async function tick(site, seconds) {
+  const now = Date.now();
+  const since = (now - (lastTick.get(site) ?? 0)) / 1000;
+  const add = Math.max(0, Math.min(seconds, since));
+  lastTick.set(site, now);
+  let used = 0;
+  await bumpStats((s) => {
+    s.time[site] = (s.time[site] ?? 0) + add;
+    used = s.time[site];
+  });
+  const settings = await getSettings();
+  const rule = checkTimeRules(site, used, settings);
+  return { ...rule, remaining: remainingSeconds(site, used, settings) };
+}
+
 // ---------- messages ----------
 
 async function handle(msg, sender) {
   switch (msg.type) {
     case "evaluate": {
       const settings = await getSettings();
+      const site = siteOf(new URL(msg.href).hostname);
+      const timeRule = checkTimeRules(site, await usedToday(site), settings);
+      if (timeRule.block) return { action: "block", reason: timeRule.reason, timeRule: true };
       const decision = evaluate(msg.href, settings);
       if (decision.action === "classify") {
         const v = await classifyVideo(decision.videoId);
@@ -137,6 +167,8 @@ async function handle(msg, sender) {
       ]);
       return { settings, pending, stats, today: today() };
     }
+    case "tick":
+      return tick(msg.site, msg.seconds);
     case "saveSettings":
       return saveSettings(msg.settings);
     case "videoMeta":

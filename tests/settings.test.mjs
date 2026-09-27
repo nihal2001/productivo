@@ -34,3 +34,20 @@ test("pausing and resuming Jev is immediate", async () => {
   r = await saveSettings({ jevPaused: false });
   assert.equal(r.settings.jevPaused, false);
 });
+
+test("time limits: tightening is instant, loosening waits", async () => {
+  data.pending = null;
+  let r = await saveSettings({ dailyLimits: { youtube: 45, reddit: 30, instagram: 0, facebook: 0 } });
+  assert.equal(r.settings.dailyLimits.youtube, 45);
+  assert.equal(r.pending, null);
+  r = await saveSettings({ dailyLimits: { youtube: 90, reddit: 30, instagram: 0, facebook: 0 } });
+  assert.equal(r.settings.dailyLimits.youtube, 45);
+  assert.equal(r.pending.changes.dailyLimits.youtube, 90);
+
+  data.pending = null;
+  r = await saveSettings({ quietHours: { from: "23:00", to: "07:00" } });
+  assert.equal(r.settings.quietHours.from, "23:00");
+  r = await saveSettings({ quietHours: { from: "", to: "" } });
+  assert.equal(r.settings.quietHours.from, "23:00");
+  assert.ok(r.pending.changes.quietHours);
+});

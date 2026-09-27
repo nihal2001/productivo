@@ -77,7 +77,7 @@ async function check() {
 
   if (decision?.action === "block") {
     holdPlayer(false);
-    showBlock(decision.reason, quick.action === "classify");
+    showBlock(decision.reason, quick.action === "classify" && !decision.timeRule);
     return;
   }
   if (quick.action === "classify" && pendingVideo === quick.videoId) {
@@ -88,6 +88,48 @@ async function check() {
 
 check();
 setInterval(check, 250);
+
+// ---------- time tracking ----------
+// YouTube counts only while a video is playing in a visible tab; the other sites count
+// while the tab is visible and focused. The background enforces the daily limits.
+
+const TICK_SECONDS = 5;
+let warned = false;
+
+function isCounting() {
+  if (document.visibilityState !== "visible") return false;
+  if (site === "youtube") {
+    return !root.classList.contains("pv-pending") && [...document.querySelectorAll("video")].some((v) => !v.paused && !v.ended);
+  }
+  return document.hasFocus();
+}
+
+function showToast(text) {
+  const toast = document.createElement("div");
+  toast.id = "pv-toast";
+  toast.textContent = text;
+  document.documentElement.append(toast);
+  setTimeout(() => toast.remove(), 8000);
+}
+
+setInterval(async () => {
+  if (!isCounting()) return;
+  let res;
+  try {
+    res = await api.runtime.sendMessage({ type: "tick", site, seconds: TICK_SECONDS });
+  } catch {
+    return;
+  }
+  if (res?.block) {
+    document.querySelectorAll("video").forEach((v) => v.pause());
+    showBlock(res.reason, false);
+    return;
+  }
+  if (res?.remaining != null && res.remaining <= 300 && !warned) {
+    warned = true;
+    showToast(`${Math.ceil(res.remaining / 60)} minutes left for today.`);
+  }
+}, TICK_SECONDS * 1000);
 window.addEventListener("popstate", check);
 document.addEventListener("yt-navigate-start", check);
 document.addEventListener("yt-navigate-finish", () => {

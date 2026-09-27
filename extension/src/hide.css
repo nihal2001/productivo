@@ -93,3 +93,19 @@ html[data-productivo="facebook"] a[href="/reel/?s=tab"],
 html[data-productivo="facebook"] a[href*="/reels/"][role="link"][aria-label] {
   display: none !important;
 }
+
+/* ---------- Time limit warning ---------- */
+
+#pv-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2147483647;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #1c1b19;
+  color: #f6f5f2;
+  font: 500 14px/1.4 -apple-system, BlinkMacSystemFont, sans-serif;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+}

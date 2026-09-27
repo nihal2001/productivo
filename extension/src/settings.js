@@ -23,6 +23,8 @@ export const DEFAULTS = {
   allowSubscriptionsFeed: false,
   allowRecommendations: false, // YouTube home feed, up next and end screens
   dailyReelLimit: 5,
+  dailyLimits: { youtube: 60, reddit: 0, instagram: 0, facebook: 0 }, // minutes a day, 0 = no limit
+  quietHours: { from: "", to: "" }, // "HH:MM"; all four sites are blocked in between
   minVideoSeconds: 61, // anything this short or shorter is treated as a Short
 };
 
@@ -50,6 +52,15 @@ function loosens(key, oldV, newV) {
       return newV > oldV;
     case "minVideoSeconds":
       return newV < oldV;
+    case "dailyLimits":
+      // Removing a limit (0) or raising one loosens; adding or lowering tightens.
+      return Object.keys(newV).some((site) => {
+        const o = oldV?.[site] ?? 0;
+        const n = newV[site] ?? 0;
+        return o > 0 && (n === 0 || n > o);
+      });
+    case "quietHours":
+      return Boolean(oldV?.from && oldV?.to); // turning them on is instant; changing or removing waits
     default:
       return true;
   }

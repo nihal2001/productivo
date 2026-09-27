@@ -54,3 +54,10 @@ ul.log .why { color: var(--muted); }
 .tag.allow { color: var(--accent); }
 #channel { margin-bottom: 4px; }
 #channel button { width: 100%; }
+
+.usage { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 6px; }
+.usage li { display: grid; grid-template-columns: 76px 1fr auto; gap: 10px; align-items: center; font-size: 12.5px; }
+.usage .track { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.usage .fill { height: 100%; background: var(--accent); }
+.usage .fill.over { background: var(--danger); }
+.usage .amount { color: var(--muted); font-variant-numeric: tabular-nums; }
