@@ -5,19 +5,39 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Productivo Settings</title>
   <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="jev.css">
   <style>
     body { padding: 32px 16px 64px; }
-    main { max-width: 640px; margin: 0 auto; display: grid; gap: 16px; }
+    main { max-width: 680px; margin: 0 auto; display: grid; gap: 16px; }
     h1 { font-size: 22px; }
-    h2 { font-size: 15px; margin-bottom: 12px; }
+    h2 { font-size: 15px; margin-bottom: 4px; }
+    .card > .hint:first-of-type { margin-bottom: 12px; }
     .field + .field { margin-top: 14px; }
     .row { display: flex; gap: 10px; align-items: center; }
     .row input[type="checkbox"] { width: 16px; height: 16px; }
     .row label { margin: 0; }
     #pending { border-color: var(--danger); }
     #pending ul { margin: 8px 0 12px; padding-left: 18px; }
-    .save { display: flex; gap: 12px; align-items: center; }
+    .save { display: flex; gap: 12px; align-items: center; position: sticky; bottom: 0; background: var(--bg); padding: 12px 0; }
     #status { font-size: 13px; }
+    #status.bad { color: var(--danger); }
+    #jevQuestions { min-height: 320px; }
+    #jevRules { min-height: 140px; }
+    .label-row { display: flex; justify-content: space-between; align-items: baseline; }
+    .history-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+    #history { display: flex; flex-direction: column; gap: 6px; }
+    .run { border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+    .run > summary { padding: 8px 10px; cursor: pointer; list-style: none; }
+    .run > summary::-webkit-details-marker { display: none; }
+    .run[open] > summary { border-bottom: 1px solid var(--line); }
+    .run-title { font-weight: 600; font-size: 13px; }
+    .run-meta { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .run-meta b { color: var(--text); font-weight: 500; }
+    .run-meta .block { color: var(--danger); font-weight: 600; }
+    .run-meta .allow { color: var(--accent); font-weight: 600; }
+    .run-body { padding: 10px; }
+    .run-state { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+    button.small { padding: 3px 10px; font-size: 12.5px; }
   </style>
 </head>
 <body>
@@ -35,23 +55,26 @@
     </section>
 
     <section class="card">
-      <h2>Claude video check</h2>
-      <div class="field row">
-        <input type="checkbox" id="llmEnabled"><label for="llmEnabled">Ask Claude about videos the built-in rules can't settle</label>
+      <h2>Jev video check</h2>
+      <p class="hint">Every YouTube video that gets past your channel and length rules is sent to TypeSafe Jev. It's blocked when any rule below matches.</p>
+      <div class="field">
+        <label for="jevKey">TypeSafe API key</label>
+        <input type="password" id="jevKey" autocomplete="off" placeholder="Paste your key">
+        <p class="hint">Stored only in this browser's extension storage. Without a key, a built-in list of title patterns decides instead.</p>
       </div>
       <div class="field">
-        <label for="apiKey">Anthropic API key</label>
-        <input type="password" id="apiKey" autocomplete="off" placeholder="sk-ant-…">
-        <p class="hint">Stored only in this browser's extension storage. Calls go straight to api.anthropic.com.</p>
+        <label for="stateTemplate">State template</label>
+        <input type="text" id="stateTemplate">
+        <p class="hint">[Title] and [Creator] are filled in from the video.</p>
       </div>
       <div class="field">
-        <label for="model">Model</label>
-        <input type="text" id="model">
-        <p class="hint">Default is claude-opus-5. claude-haiku-4-5 is faster and cheaper per video.</p>
+        <div class="label-row"><label for="jevQuestions">Questions</label><span id="q-status" class="hint json-status"></span></div>
+        <textarea id="jevQuestions" class="code" spellcheck="false"></textarea>
       </div>
       <div class="field">
-        <label for="policyNotes">Your own rules for Claude</label>
-        <textarea id="policyNotes" placeholder="e.g. Allow chess analysis. Block anything about celebrity news."></textarea>
+        <div class="label-row"><label for="jevRules">Block when any rule matches</label><span id="r-status" class="hint json-status"></span></div>
+        <textarea id="jevRules" class="code" spellcheck="false"></textarea>
+        <p class="hint">For a choice question, list options in <code>is</code> and their probabilities are added up. For a score, the score is compared. For a yes/no question, the probability of true is compared. Use <code>atLeast</code> or <code>below</code>.</p>
       </div>
     </section>
 
@@ -85,6 +108,14 @@
         <input type="number" id="dailyReelLimit" min="0" step="1">
         <p class="hint">Each tab can show one reel. Scrolling to the next is always blocked.</p>
       </div>
+    </section>
+
+    <section class="card">
+      <div class="history-head">
+        <h2>Jev test history</h2>
+        <button id="clear-history" class="small">Clear</button>
+      </div>
+      <div id="history"></div>
     </section>
 
     <div class="save">

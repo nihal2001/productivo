@@ -19,7 +19,7 @@ const options = {
   logLevel: "info",
 };
 
-for (const f of ["popup.html", "options.html", "blocked.html", "popup.css", "ui.css", "hide.css"]) cpSync(`${src}/${f}`, `${out}/${f}`);
+for (const f of ["popup.html", "options.html", "blocked.html", "popup.css", "jev.css", "ui.css", "hide.css"]) cpSync(`${src}/${f}`, `${out}/${f}`);
 cpSync("extension/manifest.json", `${out}/manifest.json`);
 cpSync("extension/icons", `${out}/icons`, { recursive: true });
 

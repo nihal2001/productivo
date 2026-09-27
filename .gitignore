@@ -1,5 +1,4 @@
 node_modules/
 extension/dist/
-safari/build/
+safari/
 .DS_Store
-xcuserdata/

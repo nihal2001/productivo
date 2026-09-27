@@ -1,6 +1,6 @@
 import { evaluate, siteOf } from "./rules.js";
 import { getSettings, getPending, saveSettings } from "./settings.js";
-import { fetchVideoMeta, hardRules, askClaude, heuristicVerdict } from "./classifier.js";
+import { fetchVideoMeta, hardRules, askJev, heuristicVerdict } from "./classifier.js";
 
 const api = globalThis.browser ?? globalThis.chrome;
 const session = api.storage.session ?? api.storage.local;
@@ -48,13 +48,13 @@ async function decide(videoId) {
   let cacheable = true;
   if (result.verdict === "undecided") {
     const hint = result.hint;
-    if (settings.llmEnabled && settings.apiKey) {
+    if (settings.jevKey) {
       try {
-        result = await askClaude(meta, hint, settings);
+        result = await askJev(meta, settings);
       } catch (e) {
-        console.warn("[productivo] Claude call failed, using heuristics", e);
+        console.warn("[productivo] Jev call failed, using title heuristics", e);
         result = heuristicVerdict(hint);
-        cacheable = false; // retry with Claude next time
+        cacheable = false; // retry with Jev next time
       }
     } else {
       result = heuristicVerdict(hint);

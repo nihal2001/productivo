@@ -1,15 +1,17 @@
 // Settings with a cooling-off period: changes that make the blocker stricter apply
 // immediately, changes that loosen it wait LOOSEN_DELAY_MS before taking effect.
 
+import { DEFAULT_QUESTIONS, DEFAULT_RULES, DEFAULT_TEMPLATE } from "./jev.js";
+
 const api = globalThis.browser ?? globalThis.chrome;
 
 export const LOOSEN_DELAY_MS = 24 * 60 * 60 * 1000;
 
 export const DEFAULTS = {
-  llmEnabled: true,
-  apiKey: "",
-  model: "claude-opus-5",
-  policyNotes: "",
+  jevKey: "",
+  jevQuestions: DEFAULT_QUESTIONS,
+  jevRules: DEFAULT_RULES,
+  stateTemplate: DEFAULT_TEMPLATE,
   blockedChannels: [], // channel IDs or names
   allowedChannels: [],
   blockedKeywords: [], // extra title keywords, on top of the built-in list
@@ -22,14 +24,12 @@ export const DEFAULTS = {
 function loosens(key, oldV, newV) {
   const removed = (a, b) => a.some((x) => !b.includes(x));
   switch (key) {
-    case "llmEnabled":
-      return oldV && !newV;
-    case "apiKey":
+    case "jevKey":
       return Boolean(oldV) && !newV;
-    case "model":
-      return false;
-    case "policyNotes":
-      return oldV !== newV; // free text can't be judged, so every edit waits
+    case "jevQuestions":
+    case "jevRules":
+    case "stateTemplate":
+      return true; // can't tell whether an edit is stricter, so every edit waits
     case "blockedChannels":
     case "blockedKeywords":
       return removed(oldV, newV);

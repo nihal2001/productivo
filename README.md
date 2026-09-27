@@ -14,12 +14,12 @@ A Safari (and Chrome) extension that blocks short-form and feed content while le
 **YouTube video check** (every `/watch` page; the player stays hidden until it finishes):
 1. Your allow/block channel lists and blocked keywords.
 2. Anything under 61 seconds is blocked as a Short.
-3. Anything else goes to Claude with the title, channel, duration, category, tags and description, and Claude returns allow or block. Verdicts are cached per video.
-4. With no API key, or if the call fails, a built-in list of compilation patterns decides ("best moments", "S03E12", "being iconic for 10 minutes", etc.).
+3. Everything else goes to TypeSafe Jev with the state `[Title]. Posted by [Creator]` and your questions. The video is blocked when any block rule matches (for example `format` is `tv_or_movie_clip` or `youtube_slop` at 50% or more). Verdicts are cached per video.
+4. With no TypeSafe key, or if Jev can't be reached, a built-in list of title patterns decides ("best moments", "S03E12", "being iconic for 10 minutes", etc.).
 
 **Reels:** a reel opened from a link plays, but scrolling to a second reel in the same tab is blocked. There is also a daily cap (5 by default).
 
-**Cooling-off period:** changes that make the rules stricter apply immediately. Changes that loosen them (removing a blocked channel, raising the reel cap, turning off Claude, editing your rules text) wait 24 hours.
+**Cooling-off period:** changes that make the rules stricter apply immediately. Changes that loosen them (removing a blocked channel, raising the reel cap, removing the TypeSafe key, any edit to the Jev questions, rules or state template) wait 24 hours.
 
 ## Setup
 
@@ -32,22 +32,19 @@ Then in Safari:
 1. **Settings → Extensions →** turn on **Productivo**.
 2. Set website access to **Allow** for youtube.com, reddit.com, instagram.com, facebook.com (or "All websites").
 3. Turn on **Allow in Private Browsing**, otherwise a private window gets around it.
-4. Click the toolbar icon → **Settings**, and paste an Anthropic API key to turn on the Claude check.
+4. Click the toolbar icon → **Settings**, and paste your TypeSafe API key.
 
 For Chrome: `npm run build`, then load `extension/dist` as an unpacked extension.
 
 ## Jev test (in the toolbar popup)
 
-Tries TypeSafe Jev questions against real videos. It doesn't affect blocking.
-
-- On a YouTube video, click the toolbar icon (or press **⌥⇧J**). The **Jev test** tab loads the video, fills the state as `[Title]. Posted by [Creator]` and runs.
-- Change the state for one run in the State box, or change the template under **Questions**.
-- Edit the questions JSON under **Questions**; it saves as you type. **⌘Enter** runs again.
-- **Previous runs** keeps the last 50. Click one to restore its state, questions and answers.
-- Paste your TypeSafe key under **TypeSafe API key** once.
+- On a YouTube video, click the toolbar icon (or press **⌥⇧J**). The **Jev test** tab runs Jev on the video and shows every answer, plus whether the blocker would block it and which rules matched.
+- Edit the State box and press **⌘Enter** to rerun.
+- **Questions and rules** holds a test copy you can change freely. **Use for blocking** copies it to the blocker (applies after 24 hours); **Reset to what's blocking** discards your test edits.
+- Past test runs are listed at the bottom of **Settings**.
 
 ## Development
 
-- `extension/src/`: source. `rules.js` holds the URL policy, `classifier.js` the video check, `settings.js` the 24-hour delay.
-- `npm run watch` rebuilds on change and syncs into the Safari project. Re-run `npm run safari` to reinstall.
+- `extension/src/`: source. `rules.js` holds the URL policy, `classifier.js` the video check, `jev.js` the Jev questions, rules and API call, `settings.js` the 24-hour delay.
+- `npm run safari` rebuilds, regenerates the Xcode project in `safari/` (not committed) and reinstalls.
 - `npm test` runs the rule tests.

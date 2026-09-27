@@ -1,0 +1,43 @@
+/* Jev answer rendering, shared by the popup and the settings page. */
+
+.verdict { border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; font-size: 12.5px; border: 1px solid var(--line); }
+.verdict.block { border-color: var(--danger); }
+.verdict.block b { color: var(--danger); }
+.verdict.allow b { color: var(--accent); }
+.verdict ul { margin: 4px 0 0; padding-left: 16px; }
+.verdict li { padding: 0; border: 0; font-size: 12px; }
+
+.result-meta { font-size: 11.5px; color: var(--muted); margin-bottom: 2px; }
+.q { padding: 9px 0; border-top: 1px solid var(--line); }
+.q-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+.q-name { font-weight: 600; font-size: 13px; }
+.q-type { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-left: 6px; }
+.q-answer { font-size: 12px; text-align: right; font-variant-numeric: tabular-nums; }
+.q-answer b { font-weight: 600; }
+
+.bars { display: grid; grid-template-columns: minmax(0, 170px) minmax(60px, 1fr) 36px; gap: 3px 8px; align-items: center; font-size: 11.5px; }
+.bars .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--muted); }
+.bars .name.top { color: var(--text); font-weight: 600; }
+.bars .track { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.bars .fill { height: 100%; border-radius: 3px; background: var(--muted); }
+.bars .fill.top { background: var(--accent); }
+.bars .pct { text-align: right; font-variant-numeric: tabular-nums; }
+
+.scale { position: relative; height: 6px; border-radius: 3px; background: var(--line); margin: 6px 6px 4px; }
+.scale .dot { position: absolute; top: 50%; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); transform: translate(-50%, -50%); border: 2px solid var(--bg); }
+.scale-labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); gap: 8px; }
+.scale-labels span { flex: 1; }
+.scale-labels span:nth-child(2) { text-align: center; }
+.scale-labels span:last-child { text-align: right; }
+
+details.raw { margin-top: 6px; font-size: 12px; }
+details.raw summary { cursor: pointer; color: var(--muted); }
+details.raw pre { overflow: auto; background: var(--surface); border: 1px solid var(--line); padding: 8px; border-radius: 6px; font-size: 11px; max-height: 200px; }
+.error { color: var(--danger); white-space: pre-wrap; font-size: 12.5px; }
+
+.code {
+  font: 11.5px/1.45 ui-monospace, "SF Mono", Menlo, monospace;
+  tab-size: 2;
+}
+.code.invalid { border-color: var(--danger); }
+.json-status.bad { color: var(--danger); }

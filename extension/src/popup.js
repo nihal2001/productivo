@@ -1,18 +1,8 @@
-import {
-  loadJevStore,
-  saveJevStore,
-  fillTemplate,
-  parseQuestions,
-  runJev,
-  renderResult,
-  renderError,
-  summary,
-  el,
-  DEFAULT_QUESTIONS,
-} from "./jev.js";
+import { fillTemplate, parseQuestions, parseRules, callJev, renderResult, renderError, el } from "./jev.js";
 
 const api = globalThis.browser ?? globalThis.chrome;
 const $ = (id) => document.getElementById(id);
+const MAX_HISTORY = 50;
 
 // ---------- tabs ----------
 
@@ -27,11 +17,9 @@ $("tab-today").addEventListener("click", () => showTab("today"));
 
 // ---------- Today ----------
 
-async function renderToday() {
-  const { settings, stats, today } = await api.runtime.sendMessage({ type: "getState" });
+function renderToday(settings, stats, today) {
   const day = stats[today] ?? { blocked: {}, videosBlocked: 0, reels: 0, log: [] };
-  const pages = Object.values(day.blocked).reduce((a, b) => a + b, 0);
-  $("s-blocked").textContent = pages;
+  $("s-blocked").textContent = Object.values(day.blocked).reduce((a, b) => a + b, 0);
   $("s-videos").textContent = day.videosBlocked;
   $("s-reels").textContent = `${day.reels}/${settings.dailyReelLimit}`;
 
@@ -43,7 +31,7 @@ async function renderToday() {
     const li = el("li");
     const what = el("div", "what");
     what.append(el("span", `tag ${e.verdict}`, e.verdict === "block" ? "BLOCKED" : "ALLOWED"), document.createTextNode(e.what));
-    li.append(what, el("div", "why", e.reason + (e.source === "claude" ? " (Claude)" : "")));
+    li.append(what, el("div", "why", e.reason));
     log.append(li);
   }
 }
@@ -63,38 +51,46 @@ async function channelButton(tab, videoId) {
 
 // ---------- Jev test ----------
 
+let settings;
 let video = null;
-let store;
 
+// Checks both JSON boxes; returns { questions, rules } or null.
 function validate() {
-  const { questions, error } = parseQuestions($("questions").value);
-  $("questions").classList.toggle("invalid", Boolean(error));
-  $("json-status").classList.toggle("bad", Boolean(error));
-  $("json-status").textContent = error ?? `${Object.keys(questions).length} questions`;
+  const q = parseQuestions($("questions").value);
+  const r = q.error ? { error: null } : parseRules($("rules").value, q.questions);
+  $("questions").classList.toggle("invalid", Boolean(q.error));
+  $("rules").classList.toggle("invalid", Boolean(r.error));
+  const error = q.error ?? r.error;
+  $("edit-status").classList.toggle("bad", Boolean(error));
+  $("edit-status").textContent = error ?? "";
   if (error) $("edit").open = true;
-  return questions ?? null;
+  return error ? null : { questions: q.questions, rules: r.rules };
 }
 
 let saveTimer;
 function saveSoon() {
   clearTimeout(saveTimer);
   saveTimer = setTimeout(() => {
-    saveJevStore({ key: $("key").value.trim(), questionsText: $("questions").value, template: $("template").value });
+    api.storage.local.set({
+      labQuestions: $("questions").value,
+      labRules: $("rules").value,
+      labTemplate: $("template").value,
+    });
   }, 250);
 }
 
-function updateKeySummary() {
-  $("key-summary").textContent = $("key").value.trim() ? "TypeSafe API key ✓" : "TypeSafe API key (not set)";
+function fillEditors({ questions, rules, template }) {
+  $("questions").value = typeof questions === "string" ? questions : JSON.stringify(questions, null, 2);
+  $("rules").value = typeof rules === "string" ? rules : JSON.stringify(rules, null, 2);
+  $("template").value = template;
+  validate();
 }
 
 async function run() {
-  const questions = validate();
-  if (!questions) return;
-  const key = $("key").value.trim();
-  if (!key) {
-    $("key-box").open = true;
-    $("key").focus();
-    $("run-status").textContent = "Add your TypeSafe API key first.";
+  const parsed = validate();
+  if (!parsed) return;
+  if (!settings.jevKey) {
+    $("run-status").textContent = "Add your TypeSafe API key in Settings.";
     return;
   }
   const state = $("state").value.trim();
@@ -105,45 +101,27 @@ async function run() {
   $("run").disabled = true;
   $("run-status").textContent = "Running…";
   try {
-    const entry = await runJev({ key, state, questions, questionsText: $("questions").value, video });
+    const { response, ms } = await callJev({ key: settings.jevKey, state, questions: parsed.questions });
+    const entry = {
+      t: Date.now(),
+      ms,
+      videoId: video?.videoId ?? null,
+      title: video?.title ?? state,
+      channel: video?.channel ?? "",
+      state,
+      questions: parsed.questions,
+      rules: parsed.rules,
+      response,
+    };
     renderResult($("result"), entry);
     $("run-status").textContent = "";
-    await renderHistory();
+    const { labHistory = [] } = await api.storage.local.get("labHistory");
+    await api.storage.local.set({ labHistory: [entry, ...labHistory].slice(0, MAX_HISTORY) });
   } catch (e) {
     renderError($("result"), e);
     $("run-status").textContent = "";
-    if (e.status === 401) $("key-box").open = true;
   } finally {
     $("run").disabled = false;
-  }
-}
-
-async function renderHistory() {
-  const { labHistory = [] } = await api.storage.local.get("labHistory");
-  $("history-count").textContent = labHistory.length ? `(${labHistory.length})` : "";
-  const list = $("history");
-  list.replaceChildren();
-  if (!labHistory.length) list.append(el("p", "muted small", "No runs yet."));
-  for (const entry of labHistory) {
-    const row = el("div", "run");
-    row.append(el("div", "run-title", entry.title));
-    const chips = el("div", "chips");
-    for (const [id, a] of Object.entries(entry.response.answers ?? {})) {
-      const c = el("span");
-      c.append(document.createTextNode(`${id}: `), el("b", null, summary(a)));
-      chips.append(c);
-    }
-    row.append(chips);
-    row.title = "Show this run and restore its state and questions";
-    row.addEventListener("click", () => {
-      renderResult($("result"), entry);
-      $("state").value = entry.state;
-      $("questions").value = entry.questionsText;
-      validate();
-      saveSoon();
-      window.scrollTo({ top: 0 });
-    });
-    list.append(row);
   }
 }
 
@@ -158,29 +136,37 @@ $("template").addEventListener("input", () => {
   if (video) $("state").value = fillTemplate($("template").value, video);
   saveSoon();
 });
-$("questions").addEventListener("input", () => {
-  validate();
-  saveSoon();
+for (const id of ["questions", "rules"]) {
+  $(id).addEventListener("input", () => {
+    validate();
+    saveSoon();
+  });
+  $(id).addEventListener("keydown", (e) => {
+    if (e.key !== "Tab") return;
+    e.preventDefault();
+    e.target.setRangeText("  ", e.target.selectionStart, e.target.selectionEnd, "end");
+    validate();
+    saveSoon();
+  });
+}
+
+$("use-for-blocking").addEventListener("click", async () => {
+  const parsed = validate();
+  if (!parsed) return;
+  const { pending } = await api.runtime.sendMessage({
+    type: "saveSettings",
+    settings: { jevQuestions: parsed.questions, jevRules: parsed.rules, stateTemplate: $("template").value },
+  });
+  $("edit-note").textContent = pending
+    ? `Saved. The blocker switches to these on ${new Date(pending.applyAt).toLocaleString()}.`
+    : "The blocker already uses these.";
 });
-$("questions").addEventListener("keydown", (e) => {
-  if (e.key !== "Tab") return;
-  e.preventDefault();
-  e.target.setRangeText("  ", e.target.selectionStart, e.target.selectionEnd, "end");
-  validate();
+
+$("load-blocking").addEventListener("click", () => {
+  fillEditors({ questions: settings.jevQuestions, rules: settings.jevRules, template: settings.stateTemplate });
+  if (video) $("state").value = fillTemplate($("template").value, video);
   saveSoon();
-});
-$("reset-questions").addEventListener("click", () => {
-  $("questions").value = JSON.stringify(DEFAULT_QUESTIONS, null, 2);
-  validate();
-  saveSoon();
-});
-$("key").addEventListener("input", () => {
-  updateKeySummary();
-  saveSoon();
-});
-$("clear-history").addEventListener("click", async () => {
-  await api.storage.local.set({ labHistory: [] });
-  renderHistory();
+  $("edit-note").textContent = "Loaded the questions and rules the blocker uses now.";
 });
 
 // ---------- start ----------
@@ -195,16 +181,22 @@ function watchVideoId(url) {
 }
 
 async function init() {
-  store = await loadJevStore();
-  $("key").value = store.key;
-  $("questions").value = store.questionsText;
-  $("template").value = store.template;
-  updateKeySummary();
-  validate();
-  renderHistory();
-  renderToday();
+  const state = await api.runtime.sendMessage({ type: "getState" });
+  settings = state.settings;
+  renderToday(settings, state.stats, state.today);
 
-  const [tab] = await api.tabs.query({ active: true, currentWindow: true });
+  // Test edits persist between popups; they start from what the blocker uses.
+  const lab = await api.storage.local.get(["labQuestions", "labRules", "labTemplate"]);
+  fillEditors({
+    questions: lab.labQuestions ?? settings.jevQuestions,
+    rules: lab.labRules ?? settings.jevRules,
+    template: lab.labTemplate ?? settings.stateTemplate,
+  });
+
+  let tab;
+  try {
+    [tab] = await api.tabs.query({ active: true, currentWindow: true });
+  } catch {}
   const videoId = tab?.url ? watchVideoId(tab.url) : null;
   if (!videoId) {
     showTab("today");
@@ -220,11 +212,13 @@ async function init() {
   }
   video = meta;
   $("video-title").textContent = meta.title;
-  const len = meta.lengthSeconds ? ` · ${Math.floor(meta.lengthSeconds / 60)}:${String(meta.lengthSeconds % 60).padStart(2, "0")}` : "";
+  const len = meta.lengthSeconds
+    ? ` · ${Math.floor(meta.lengthSeconds / 60)}:${String(meta.lengthSeconds % 60).padStart(2, "0")}`
+    : "";
   $("video-meta").textContent = `${meta.channel}${len}`;
   $("state").value = fillTemplate($("template").value, meta);
-  if ($("key").value.trim()) run();
-  else $("key-box").open = true;
+  if (settings.jevKey) run();
+  else $("run-status").textContent = "Add your TypeSafe API key in Settings.";
 }
 
 init();

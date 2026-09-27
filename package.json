@@ -11,9 +11,6 @@
   "devDependencies": {
     "esbuild": "^0.28.2"
   },
-  "dependencies": {
-    "@anthropic-ai/sdk": "^0.128.0"
-  },
   "type": "module",
   "private": true
 }

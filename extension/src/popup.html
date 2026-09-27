@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <title>Productivo</title>
   <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="jev.css">
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
@@ -12,12 +13,12 @@
       <button role="tab" id="tab-jev" aria-controls="panel-jev">Jev test</button>
       <button role="tab" id="tab-today" aria-controls="panel-today">Today</button>
     </nav>
-    <a href="options.html" target="_blank" class="muted">Settings</a>
+    <a href="options.html" target="_blank" class="muted small">Settings</a>
   </header>
 
   <!-- ---------- Jev test ---------- -->
   <section id="panel-jev" role="tabpanel" hidden>
-    <div id="video" class="video">
+    <div class="video">
       <div id="video-title" class="video-title">Open a YouTube video to test it.</div>
       <div id="video-meta" class="muted small"></div>
     </div>
@@ -34,27 +35,23 @@
     <div id="result" class="result"></div>
 
     <details id="edit" class="panel">
-      <summary>Questions <span id="json-status" class="hint"></span></summary>
+      <summary>Questions and rules <span id="edit-status" class="hint json-status"></span></summary>
+      <p class="hint">Edits here are for testing. “Use for blocking” copies them to the blocker, which applies them after 24 hours.</p>
+
       <label for="template" class="small-label">State template</label>
       <input type="text" id="template">
-      <p class="hint">[Title] and [Creator] are filled in from the video.</p>
-      <div class="label-row">
-        <label for="questions" class="small-label">Questions JSON</label>
-        <button id="reset-questions" class="small">Reset</button>
+
+      <label for="questions" class="small-label">Questions</label>
+      <textarea id="questions" class="code" spellcheck="false"></textarea>
+
+      <label for="rules" class="small-label">Block when any rule matches</label>
+      <textarea id="rules" class="code" spellcheck="false"></textarea>
+
+      <div class="edit-actions">
+        <button id="use-for-blocking" class="small">Use for blocking</button>
+        <button id="load-blocking" class="small">Reset to what's blocking</button>
       </div>
-      <textarea id="questions" spellcheck="false"></textarea>
-    </details>
-
-    <details id="history-box" class="panel">
-      <summary>Previous runs <span id="history-count" class="hint"></span></summary>
-      <div id="history"></div>
-      <button id="clear-history" class="small">Clear</button>
-    </details>
-
-    <details id="key-box" class="panel">
-      <summary id="key-summary">TypeSafe API key</summary>
-      <input type="password" id="key" autocomplete="off" placeholder="Paste your key">
-      <p class="hint">Stored in this browser's extension storage only.</p>
+      <p id="edit-note" class="hint"></p>
     </details>
   </section>
 
@@ -67,7 +64,7 @@
     </div>
     <div id="channel" hidden><button id="block-channel" class="danger"></button></div>
     <h2>Recent</h2>
-    <ul id="log"></ul>
+    <ul id="log" class="log"></ul>
   </section>
 
   <script src="popup.js"></script>

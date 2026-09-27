@@ -59,3 +59,29 @@ test("video hard rules", () => {
   assert.equal(heuristicVerdict(lecture.hint).verdict, "allow");
   assert.equal(heuristicVerdict(hardRules(meta({ title: "The Office S03E12 Full Episode" }), DEFAULTS).hint).verdict, "block");
 });
+
+import { evaluateRules, DEFAULT_RULES, parseRules, DEFAULT_QUESTIONS } from "../extension/src/jev.js";
+
+test("jev rules", () => {
+  const tvClip = {
+    format: { type: "choice", choice: "tv_or_movie_clip", probabilities: { tv_or_movie_clip: 0.3, youtube_slop: 0.25, talk_or_interview: 0.45 } },
+    binge_risk: { type: "score", score: 0.8 },
+    learns_something: { type: "noul", noul: 0.6 },
+  };
+  const r = evaluateRules(tvClip, DEFAULT_RULES);
+  assert.equal(r.block, true); // 0.30 + 0.25 >= 0.5
+  assert.match(r.hits[0], /format is tv_or_movie_clip or youtube_slop: 55%/);
+
+  const lecture = {
+    format: { type: "choice", choice: "lecture_or_tutorial", probabilities: { lecture_or_tutorial: 0.9, youtube_slop: 0.05 } },
+    binge_risk: { type: "score", score: 0.3 },
+    learns_something: { type: "noul", noul: 0.92 },
+  };
+  assert.equal(evaluateRules(lecture, DEFAULT_RULES).block, false);
+  assert.equal(evaluateRules({ ...lecture, binge_risk: { type: "score", score: 1.5 } }, DEFAULT_RULES).block, true);
+  assert.equal(evaluateRules({ ...lecture, learns_something: { type: "noul", noul: 0.2 } }, DEFAULT_RULES).block, true);
+
+  assert.ok(parseRules(DEFAULT_RULES, DEFAULT_QUESTIONS).rules);
+  assert.match(parseRules([{ question: "nope", atLeast: 1 }], DEFAULT_QUESTIONS).error, /No question/);
+  assert.match(parseRules([{ question: "format", atLeast: 0.5 }], DEFAULT_QUESTIONS).error, /"is" list/);
+});

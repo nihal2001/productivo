@@ -33,7 +33,6 @@
     "*://*.reddit.com/*",
     "*://*.instagram.com/*",
     "*://*.facebook.com/*",
-    "https://api.anthropic.com/*",
     "https://api.typesafe.ai/*"
   ],
   "content_scripts": [

@@ -1,10 +1,8 @@
-// Jev testing: run editable TypeSafe Jev questions against a video and render the answers.
-// Testing only. Nothing here feeds into blocking decisions.
+// TypeSafe Jev: the video classifier. Holds the default questions and block rules,
+// the API call, the rule evaluation, and the answer rendering used by the popup and settings.
 
-const api = globalThis.browser ?? globalThis.chrome;
 const ENDPOINT = "https://api.typesafe.ai/v1/systemone";
 const MODEL = "jev-latest";
-const MAX_HISTORY = 50;
 
 export const DEFAULT_TEMPLATE = "[Title]. Posted by [Creator]";
 
@@ -39,46 +37,33 @@ export const DEFAULT_QUESTIONS = {
   },
 };
 
+// A video is blocked when any rule matches.
+//   choice: "is" lists options; their probabilities are added up.
+//   score:  compares the score.
+//   noul:   compares the probability of true.
+export const DEFAULT_RULES = [
+  { question: "format", is: ["tv_or_movie_clip", "youtube_slop"], atLeast: 0.5 },
+  { question: "binge_risk", atLeast: 1.4 },
+  { question: "learns_something", below: 0.35 },
+];
+
 const HTTP_ERRORS = {
-  401: "Invalid API key.",
+  401: "Invalid TypeSafe API key.",
   422: "Jev rejected the request. Check the questions.",
   429: "Rate limited. Try again in a moment.",
   529: "Jev is overloaded. Try again in a moment.",
 };
 
-export const el = (tag, cls, text) => {
-  const n = document.createElement(tag);
-  if (cls) n.className = cls;
-  if (text != null) n.textContent = text;
-  return n;
-};
-const pct = (p) => `${Math.round(p * 100)}%`;
-
-// ---------- storage ----------
-
-export async function loadJevStore() {
-  const s = await api.storage.local.get(["labKey", "labQuestions", "labTemplate", "labHistory"]);
-  return {
-    key: s.labKey ?? "",
-    questionsText: s.labQuestions ?? JSON.stringify(DEFAULT_QUESTIONS, null, 2),
-    template: s.labTemplate ?? DEFAULT_TEMPLATE,
-    history: s.labHistory ?? [],
-  };
-}
-
-export function saveJevStore({ key, questionsText, template }) {
-  return api.storage.local.set({ labKey: key, labQuestions: questionsText, labTemplate: template });
-}
-
 export function fillTemplate(template, video) {
   return template.replace(/\[title\]/gi, video.title).replace(/\[creator\]/gi, video.channel);
 }
 
-// Returns { questions } or { error }.
+// ---------- parsing ----------
+
 export function parseQuestions(text) {
   try {
-    const q = JSON.parse(text);
-    if (!q || typeof q !== "object" || Array.isArray(q)) throw new Error("Top level must be an object of questions");
+    const q = typeof text === "string" ? JSON.parse(text) : text;
+    if (!q || typeof q !== "object" || Array.isArray(q)) throw new Error("Questions must be an object");
     for (const [id, def] of Object.entries(q)) {
       if (!["noul", "choice", "score"].includes(def?.type)) throw new Error(`"${id}" needs a type of noul, choice or score`);
     }
@@ -88,10 +73,26 @@ export function parseQuestions(text) {
   }
 }
 
+export function parseRules(text, questions) {
+  try {
+    const rules = typeof text === "string" ? JSON.parse(text) : text;
+    if (!Array.isArray(rules)) throw new Error("Rules must be a list");
+    for (const r of rules) {
+      if (!r?.question) throw new Error("Each rule needs a question");
+      if (r.atLeast == null && r.below == null) throw new Error(`Rule for "${r.question}" needs atLeast or below`);
+      const def = questions?.[r.question];
+      if (questions && !def) throw new Error(`No question called "${r.question}"`);
+      if (def?.type === "choice" && !Array.isArray(r.is)) throw new Error(`Rule for "${r.question}" needs an "is" list of options`);
+    }
+    return { rules };
+  } catch (e) {
+    return { error: e.message };
+  }
+}
+
 // ---------- API ----------
 
-// Returns the saved history entry, or throws an Error with a readable message.
-export async function runJev({ key, state, questions, questionsText, video }) {
+export async function callJev({ key, state, questions }) {
   const started = performance.now();
   let res;
   try {
@@ -111,23 +112,53 @@ export async function runJev({ key, state, questions, questionsText, video }) {
     err.detail = body ? JSON.stringify(body, null, 2) : "";
     throw err;
   }
-  const entry = {
-    t: Date.now(),
-    ms,
-    videoId: video?.videoId ?? null,
-    title: video?.title ?? state,
-    channel: video?.channel ?? "",
-    state,
-    questionsText,
-    questions,
-    response: body,
-  };
-  const { labHistory = [] } = await api.storage.local.get("labHistory");
-  await api.storage.local.set({ labHistory: [entry, ...labHistory].slice(0, MAX_HISTORY) });
-  return entry;
+  return { response: body, ms };
 }
 
-// ---------- rendering ----------
+// ---------- decision ----------
+
+function ruleValue(rule, answer) {
+  if (answer.type === "choice") {
+    const probs = answer.probabilities ?? {};
+    return rule.is.reduce((sum, opt) => sum + (probs[opt] ?? (answer.choice === opt ? 1 : 0)), 0);
+  }
+  if (answer.type === "score") return answer.score ?? 0;
+  if (answer.type === "noul") return answer.noul ?? 0;
+  return null;
+}
+
+function describe(rule, answer, v) {
+  const isProb = answer.type !== "score";
+  const fmt = (x) => (isProb ? `${Math.round(x * 100)}%` : x.toFixed(2));
+  const what = answer.type === "choice" ? `${rule.question} is ${rule.is.join(" or ")}` : rule.question;
+  const cmp = rule.atLeast != null && v >= rule.atLeast ? `≥ ${fmt(rule.atLeast)}` : `< ${fmt(rule.below)}`;
+  return `${what}: ${fmt(v)} (${cmp})`;
+}
+
+// Returns { block, hits: [readable reasons] }.
+export function evaluateRules(answers, rules) {
+  const hits = [];
+  for (const rule of rules) {
+    const a = answers?.[rule.question];
+    if (!a) continue;
+    const v = ruleValue(rule, a);
+    if (v == null) continue;
+    if ((rule.atLeast != null && v >= rule.atLeast) || (rule.below != null && v < rule.below)) {
+      hits.push(describe(rule, a, v));
+    }
+  }
+  return { block: hits.length > 0, hits };
+}
+
+// ---------- rendering (popup and settings) ----------
+
+export const el = (tag, cls, text) => {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+};
+const pct = (p) => `${Math.round(p * 100)}%`;
 
 function barRows(entries, topKey) {
   const bars = el("div", "bars");
@@ -178,13 +209,26 @@ function renderAnswer(id, def, a) {
   return box;
 }
 
+// entry: { response, ms, questions, rules }
 export function renderResult(container, entry) {
-  const meta = el("div", "result-meta");
+  container.replaceChildren();
+  if (entry.rules) {
+    const { block, hits } = evaluateRules(entry.response.answers, entry.rules);
+    const verdict = el("div", `verdict ${block ? "block" : "allow"}`);
+    verdict.append(el("b", null, block ? "Would be blocked" : "Would be allowed"));
+    if (hits.length) {
+      const ul = el("ul");
+      hits.forEach((h) => ul.append(el("li", null, h)));
+      verdict.append(ul);
+    } else {
+      verdict.append(el("div", null, "No block rule matched."));
+    }
+    container.append(verdict);
+  }
   const usage = entry.response.usage ? ` · ${entry.response.usage.input_tokens} tokens` : "";
-  meta.textContent = `${entry.response.model ?? MODEL} · ${entry.ms} ms${usage}`;
-  container.replaceChildren(meta);
+  container.append(el("div", "result-meta", `${entry.response.model ?? MODEL} · ${entry.ms} ms${usage}`));
   for (const [id, a] of Object.entries(entry.response.answers ?? {})) {
-    container.append(renderAnswer(id, entry.questions[id], a));
+    container.append(renderAnswer(id, entry.questions?.[id], a));
   }
   const raw = el("details", "raw");
   raw.append(el("summary", null, "Raw response"), el("pre", null, JSON.stringify(entry.response, null, 2)));
