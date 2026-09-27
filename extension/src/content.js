@@ -45,7 +45,9 @@ function turnOffAutoplay() {
 async function check() {
   const href = location.href;
   if (href === lastHref) return;
+  const sameVideo = pendingVideo && evaluate(href, { allowSubscriptionsFeed: true }).videoId === pendingVideo;
   lastHref = href;
+  if (sameVideo) return; // same video with a rewritten URL; the check in flight covers it
 
   // Rules that don't depend on settings block right away, before the page renders.
   const quick = evaluate(href, { allowSubscriptionsFeed: true });
@@ -67,7 +69,11 @@ async function check() {
   } catch (e) {
     decision = { action: "allow" };
   }
-  if (href !== location.href) return; // user moved on while we waited
+  // Ignore the answer only if the user moved to a different page. YouTube often
+  // rewrites the URL of the same video (adding &t=, &pp=), which shouldn't restart the check.
+  const now = evaluate(location.href, { allowSubscriptionsFeed: true });
+  const samePage = quick.action === "classify" ? now.videoId === quick.videoId : href === location.href;
+  if (!samePage) return;
 
   if (decision?.action === "block") {
     holdPlayer(false);

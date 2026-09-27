@@ -25,6 +25,7 @@ export async function fetchVideoMeta(videoId) {
   try {
     const res = await fetch(`https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}&hl=en`, {
       credentials: "omit",
+      signal: AbortSignal.timeout(6000),
     });
     const html = await res.text();
     const m = html.match(/ytInitialPlayerResponse\s*=\s*(\{.+?\});\s*(?:var |<\/script>)/s);
@@ -51,6 +52,7 @@ export async function fetchVideoMeta(videoId) {
   try {
     const res = await fetch(
       `https://www.youtube.com/oembed?format=json&url=${encodeURIComponent("https://www.youtube.com/watch?v=" + videoId)}`,
+      { signal: AbortSignal.timeout(4000) },
     );
     const o = await res.json();
     return { videoId, title: o.title ?? "", channel: o.author_name ?? "", channelId: "", lengthSeconds: 0, isLive: false, keywords: [], description: "", category: "" };

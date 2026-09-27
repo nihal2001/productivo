@@ -92,6 +92,8 @@ export function parseRules(text, questions) {
 
 // ---------- API ----------
 
+const JEV_TIMEOUT_MS = 8000;
+
 export async function callJev({ key, state, questions }) {
   const started = performance.now();
   let res;
@@ -100,8 +102,10 @@ export async function callJev({ key, state, questions }) {
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
       body: JSON.stringify({ model: MODEL, state, questions }),
+      signal: AbortSignal.timeout(JEV_TIMEOUT_MS),
     });
   } catch (e) {
+    if (e.name === "TimeoutError") throw new Error(`Jev didn't answer within ${JEV_TIMEOUT_MS / 1000} seconds.`);
     throw new Error(`Couldn't reach Jev. Check that Safari allows this extension on api.typesafe.ai.\n${e}`);
   }
   const ms = Math.round(performance.now() - started);
