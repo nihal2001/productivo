@@ -36,15 +36,15 @@ Then in Safari:
 
 For Chrome: `npm run build`, then load `extension/dist` as an unpacked extension.
 
-## Jev Lab (testing mode)
+## Jev test (in the toolbar popup)
 
-A page for trying TypeSafe Jev questions against real videos. It doesn't affect blocking.
+Tries TypeSafe Jev questions against real videos. It doesn't affect blocking.
 
-- On a YouTube video, click the toolbar icon → **Test this video with Jev**, or press **⌥⇧J**. The Lab opens (or reuses its tab), loads the video and runs.
-- The state defaults to `[Title]. Posted by [Creator]`; edit the template or the state directly.
-- Edit the questions JSON on the left; it's saved as you type. **⌘Enter** runs again.
-- Each run is kept in the list on the right. Click one to restore its state, questions and answers.
-- Paste your TypeSafe API key under **TypeSafe API key** at the top right.
+- On a YouTube video, click the toolbar icon (or press **⌥⇧J**). The **Jev test** tab loads the video, fills the state as `[Title]. Posted by [Creator]` and runs.
+- Change the state for one run in the State box, or change the template under **Questions**.
+- Edit the questions JSON under **Questions**; it saves as you type. **⌘Enter** runs again.
+- **Previous runs** keeps the last 50. Click one to restore its state, questions and answers.
+- Paste your TypeSafe key under **TypeSafe API key** once.
 
 ## Development
 

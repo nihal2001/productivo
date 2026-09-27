@@ -4,46 +4,72 @@
   <meta charset="utf-8">
   <title>Productivo</title>
   <link rel="stylesheet" href="ui.css">
-  <style>
-    body { width: 340px; padding: 16px; }
-    header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
-    h1 { font-size: 16px; }
-    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
-    .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px; }
-    .stat b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
-    .stat span { font-size: 12px; color: var(--muted); }
-    h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 14px 0 6px; }
-    ul { list-style: none; margin: 0; padding: 0; }
-    li { padding: 6px 0; border-top: 1px solid var(--line); font-size: 12.5px; }
-    li .what { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    li .why { color: var(--muted); }
-    .tag { font-size: 11px; font-weight: 600; margin-right: 4px; }
-    .tag.block { color: var(--danger); }
-    .tag.allow { color: var(--accent); }
-    .lab { display: flex; gap: 8px; margin-bottom: 8px; }
-    .lab button { flex: 1; }
-    #channel { margin-bottom: 4px; }
-    #channel button { width: 100%; }
-    footer { margin-top: 14px; display: flex; justify-content: flex-end; }
-  </style>
+  <link rel="stylesheet" href="popup.css">
 </head>
 <body>
   <header>
-    <h1>Today</h1>
+    <nav class="tabs" role="tablist">
+      <button role="tab" id="tab-jev" aria-controls="panel-jev">Jev test</button>
+      <button role="tab" id="tab-today" aria-controls="panel-today">Today</button>
+    </nav>
     <a href="options.html" target="_blank" class="muted">Settings</a>
   </header>
-  <div class="grid">
-    <div class="stat"><b id="s-blocked">0</b><span>pages blocked</span></div>
-    <div class="stat"><b id="s-videos">0</b><span>videos blocked</span></div>
-    <div class="stat"><b id="s-reels">0</b><span>reels used</span></div>
-  </div>
-  <div id="lab" class="lab">
-    <button id="jev-test" class="primary" hidden>Test this video with Jev</button>
-    <button id="open-lab">Open Jev Lab</button>
-  </div>
-  <div id="channel" hidden><button id="block-channel" class="danger"></button></div>
-  <h2>Recent</h2>
-  <ul id="log"></ul>
+
+  <!-- ---------- Jev test ---------- -->
+  <section id="panel-jev" role="tabpanel" hidden>
+    <div id="video" class="video">
+      <div id="video-title" class="video-title">Open a YouTube video to test it.</div>
+      <div id="video-meta" class="muted small"></div>
+    </div>
+
+    <label for="state" class="small-label">State</label>
+    <textarea id="state" rows="2"></textarea>
+
+    <div class="run-row">
+      <button id="run" class="primary">Run</button>
+      <span class="hint">⌘ Enter</span>
+      <span id="run-status" class="muted small"></span>
+    </div>
+
+    <div id="result" class="result"></div>
+
+    <details id="edit" class="panel">
+      <summary>Questions <span id="json-status" class="hint"></span></summary>
+      <label for="template" class="small-label">State template</label>
+      <input type="text" id="template">
+      <p class="hint">[Title] and [Creator] are filled in from the video.</p>
+      <div class="label-row">
+        <label for="questions" class="small-label">Questions JSON</label>
+        <button id="reset-questions" class="small">Reset</button>
+      </div>
+      <textarea id="questions" spellcheck="false"></textarea>
+    </details>
+
+    <details id="history-box" class="panel">
+      <summary>Previous runs <span id="history-count" class="hint"></span></summary>
+      <div id="history"></div>
+      <button id="clear-history" class="small">Clear</button>
+    </details>
+
+    <details id="key-box" class="panel">
+      <summary id="key-summary">TypeSafe API key</summary>
+      <input type="password" id="key" autocomplete="off" placeholder="Paste your key">
+      <p class="hint">Stored in this browser's extension storage only.</p>
+    </details>
+  </section>
+
+  <!-- ---------- Today ---------- -->
+  <section id="panel-today" role="tabpanel" hidden>
+    <div class="grid">
+      <div class="stat"><b id="s-blocked">0</b><span>pages blocked</span></div>
+      <div class="stat"><b id="s-videos">0</b><span>videos blocked</span></div>
+      <div class="stat"><b id="s-reels">0</b><span>reels used</span></div>
+    </div>
+    <div id="channel" hidden><button id="block-channel" class="danger"></button></div>
+    <h2>Recent</h2>
+    <ul id="log"></ul>
+  </section>
+
   <script src="popup.js"></script>
 </body>
 </html>
