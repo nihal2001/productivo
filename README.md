@@ -36,6 +36,8 @@ Then in Safari:
 
 For Chrome: `npm run build`, then load `extension/dist` as an unpacked extension.
 
+**Pausing Jev:** the **Pause Jev** button at the top of the popup (or the checkbox in Settings) takes effect immediately. While paused, videos are judged by the title patterns; channel lists, keywords and the Shorts length rule still apply.
+
 ## Jev test (in the toolbar popup)
 
 - On a YouTube video, click the toolbar icon (or press **⌥⇧J**). The **Jev test** tab runs Jev on the video and shows every answer, plus whether the blocker would block it and which rules matched.

@@ -48,7 +48,7 @@ async function decide(videoId) {
   let cacheable = true;
   if (result.verdict === "undecided") {
     const hint = result.hint;
-    if (settings.jevKey) {
+    if (settings.jevKey && !settings.jevPaused) {
       try {
         result = await askJev(meta, settings);
       } catch (e) {
@@ -58,6 +58,7 @@ async function decide(videoId) {
       }
     } else {
       result = heuristicVerdict(hint);
+      if (settings.jevPaused) cacheable = false; // let Jev decide once it's resumed
     }
   }
   const verdict = {

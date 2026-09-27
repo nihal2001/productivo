@@ -7,8 +7,13 @@ const api = globalThis.browser ?? globalThis.chrome;
 
 export const LOOSEN_DELAY_MS = 24 * 60 * 60 * 1000;
 
+// Changes queued before this ID was introduced get applied once, immediately (requested
+// 2026-09-27 to skip the wait on recommendations, subscriptions feed and Jev questions).
+const APPLY_PENDING_ONCE_ID = "2026-09-27";
+
 export const DEFAULTS = {
   jevKey: "",
+  jevPaused: false, // videos fall back to the title patterns while paused
   jevQuestions: DEFAULT_QUESTIONS,
   jevRules: DEFAULT_RULES,
   stateTemplate: DEFAULT_TEMPLATE,
@@ -27,6 +32,8 @@ function loosens(key, oldV, newV) {
   switch (key) {
     case "jevKey":
       return Boolean(oldV) && !newV;
+    case "jevPaused":
+      return false; // pausing is meant to be instant
     case "jevQuestions":
     case "jevRules":
     case "stateTemplate":
@@ -48,14 +55,28 @@ function loosens(key, oldV, newV) {
   }
 }
 
+// Cached video verdicts were made with the old questions, so re-check everything.
+const JEV_KEYS = ["jevQuestions", "jevRules", "stateTemplate"];
+async function applyChanges(current, changes) {
+  const next = { ...current, ...changes };
+  const update = { settings: next, pending: null };
+  if (JEV_KEYS.some((k) => k in changes)) update.verdicts = {};
+  await api.storage.local.set(update);
+  return next;
+}
+
 export async function getSettings() {
-  const { settings = {}, pending = null } = await api.storage.local.get(["settings", "pending"]);
-  let current = { ...DEFAULTS, ...settings };
-  if (pending && pending.applyAt <= Date.now()) {
-    current = { ...current, ...pending.changes };
-    await api.storage.local.set({ settings: current, pending: null });
-    return current;
+  const { settings = {}, pending = null, appliedPendingOnce } = await api.storage.local.get([
+    "settings",
+    "pending",
+    "appliedPendingOnce",
+  ]);
+  const current = { ...DEFAULTS, ...settings };
+  if (appliedPendingOnce !== APPLY_PENDING_ONCE_ID) {
+    await api.storage.local.set({ appliedPendingOnce: APPLY_PENDING_ONCE_ID });
+    if (pending) return applyChanges(current, pending.changes);
   }
+  if (pending && pending.applyAt <= Date.now()) return applyChanges(current, pending.changes);
   return current;
 }
 

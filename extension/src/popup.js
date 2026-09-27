@@ -169,6 +169,26 @@ $("load-blocking").addEventListener("click", () => {
   $("edit-note").textContent = "Loaded the questions and rules the blocker uses now.";
 });
 
+// ---------- pause ----------
+
+function renderPause() {
+  const paused = Boolean(settings.jevPaused);
+  $("pause-row").classList.toggle("paused", paused);
+  $("pause-label").textContent = paused
+    ? "Jev is paused. Videos are judged by title patterns only."
+    : "Jev is checking every video you open.";
+  $("pause").textContent = paused ? "Resume Jev" : "Pause Jev";
+}
+
+$("pause").addEventListener("click", async () => {
+  const { settings: next } = await api.runtime.sendMessage({
+    type: "saveSettings",
+    settings: { jevPaused: !settings.jevPaused },
+  });
+  settings = next;
+  renderPause();
+});
+
 // ---------- start ----------
 
 function watchVideoId(url) {
@@ -183,6 +203,7 @@ function watchVideoId(url) {
 async function init() {
   const state = await api.runtime.sendMessage({ type: "getState" });
   settings = state.settings;
+  renderPause();
   renderToday(settings, state.stats, state.today);
 
   // Test edits persist between popups; they start from what the blocker uses.

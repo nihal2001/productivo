@@ -57,6 +57,10 @@
     <section class="card">
       <h2>Jev video check</h2>
       <p class="hint">Every YouTube video that gets past your channel and length rules is sent to TypeSafe Jev. It's blocked when any rule below matches.</p>
+      <div class="field row">
+        <input type="checkbox" id="jevPaused"><label for="jevPaused">Pause Jev</label>
+      </div>
+      <p class="hint">While paused, videos are judged by the built-in title patterns only. Your channel lists, blocked keywords and the Shorts length rule still apply.</p>
       <div class="field">
         <label for="jevKey">TypeSafe API key</label>
         <input type="password" id="jevKey" autocomplete="off" placeholder="Paste your key">

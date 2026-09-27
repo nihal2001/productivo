@@ -3,13 +3,14 @@ import { parseQuestions, parseRules, evaluateRules, renderResult, summary, el } 
 const api = globalThis.browser ?? globalThis.chrome;
 
 const LISTS = ["blockedChannels", "allowedChannels", "blockedKeywords"];
-const BOOLS = ["allowSubscriptionsFeed", "allowRecommendations"];
+const BOOLS = ["jevPaused", "allowSubscriptionsFeed", "allowRecommendations"];
 const NUMS = ["dailyReelLimit", "minVideoSeconds"];
 const TEXTS = ["jevKey", "stateTemplate"];
 const JSONS = ["jevQuestions", "jevRules"];
 
 const LABELS = {
   jevKey: "TypeSafe API key",
+  jevPaused: "Pause Jev",
   jevQuestions: "Jev questions",
   jevRules: "Jev block rules",
   stateTemplate: "State template",
