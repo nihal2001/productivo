@@ -1,0 +1,91 @@
+/* ---------- YouTube ---------- */
+
+/* Shorts everywhere: shelves, tabs, sidebar entries, search results */
+html[data-productivo="youtube"] ytd-reel-shelf-renderer,
+html[data-productivo="youtube"] ytd-rich-shelf-renderer[is-shorts],
+html[data-productivo="youtube"] grid-shelf-view-model,
+html[data-productivo="youtube"] ytm-shorts-lockup-view-model,
+html[data-productivo="youtube"] ytm-shorts-lockup-view-model-v2,
+html[data-productivo="youtube"] ytd-guide-entry-renderer:has(a[title="Shorts"]),
+html[data-productivo="youtube"] ytd-mini-guide-entry-renderer[aria-label="Shorts"],
+html[data-productivo="youtube"] yt-tab-shape[tab-title="Shorts"],
+html[data-productivo="youtube"] ytd-video-renderer:has(a[href^="/shorts/"]),
+html[data-productivo="youtube"] ytd-rich-item-renderer:has(a[href^="/shorts/"]),
+html[data-productivo="youtube"] yt-chip-cloud-chip-renderer:has([title="Shorts"]),
+/* Explore / trending entries in the sidebar */
+html[data-productivo="youtube"] ytd-guide-entry-renderer:has(a[href^="/feed/trending"]),
+html[data-productivo="youtube"] ytd-guide-entry-renderer:has(a[href^="/feed/explore"]),
+html[data-productivo="youtube"] ytd-guide-section-renderer:has(a[href^="/feed/trending"]),
+/* Home feed */
+html[data-productivo="youtube"] ytd-browse[page-subtype="home"] #contents,
+html[data-productivo="youtube"] ytd-browse[page-subtype="home"] #header,
+html[data-productivo="youtube"] ytd-browse[page-subtype="home"] ytd-rich-grid-renderer,
+/* Watch page: up-next, end screens, cards, autoplay */
+html[data-productivo="youtube"] ytd-watch-flexy #secondary #related,
+html[data-productivo="youtube"] ytd-watch-next-secondary-results-renderer,
+html[data-productivo="youtube"] ytd-watch-flexy #below ytd-watch-next-secondary-results-renderer,
+html[data-productivo="youtube"] .ytp-endscreen-content,
+html[data-productivo="youtube"] .ytp-ce-element,
+html[data-productivo="youtube"] .ytp-autonav-endscreen-countdown-overlay,
+html[data-productivo="youtube"] .ytp-autonav-toggle-button-container,
+html[data-productivo="youtube"] .ytp-fullscreen-grid,
+html[data-productivo="youtube"] .ytp-suggestion-set,
+html[data-productivo="youtube"] .html5-endscreen {
+  display: none !important;
+}
+
+#pv-home-note {
+  margin: 80px auto 0;
+  max-width: 520px;
+  text-align: center;
+  font: 500 16px/1.5 -apple-system, "Roboto", sans-serif;
+  color: var(--yt-spec-text-secondary, #606060);
+}
+
+/* While a video is being checked: hide the player and show a small notice */
+html.pv-pending #movie_player,
+html.pv-pending ytd-player video {
+  visibility: hidden !important;
+}
+html.pv-pending ytd-watch-flexy #player-container-outer::after,
+html.pv-pending ytd-watch-flexy #player-container::after {
+  content: "Checking this video…";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 500 15px -apple-system, "Roboto", sans-serif;
+  color: #aaa;
+  background: #0f0f0f;
+  z-index: 10;
+}
+
+/* ---------- Reddit (post pages): hide recommendations around the post ---------- */
+
+html[data-productivo="reddit"] #right-sidebar-container,
+html[data-productivo="reddit"] pdp-right-rail,
+html[data-productivo="reddit"] [slot="right-sidebar"] faceplate-tracker[source="pdp_related"],
+html[data-productivo="reddit"] shreddit-related-community-list,
+html[data-productivo="reddit"] games-section-badge-controller,
+html[data-productivo="reddit"] #left-sidebar faceplate-tracker[noun="popular"],
+html[data-productivo="reddit"] #left-sidebar a[href="/r/popular/"],
+html[data-productivo="reddit"] #left-sidebar a[href="/r/all/"],
+html[data-productivo="reddit"] #left-sidebar a[href="/"] {
+  display: none !important;
+}
+
+/* ---------- Instagram: hide feed entry points in the nav ---------- */
+
+html[data-productivo="instagram"] a[href="/explore/"],
+html[data-productivo="instagram"] a[href="/reels/"] {
+  display: none !important;
+}
+
+/* ---------- Facebook: hide feed entry points in the nav ---------- */
+
+html[data-productivo="facebook"] a[href="https://www.facebook.com/watch/"],
+html[data-productivo="facebook"] a[href="/watch/"],
+html[data-productivo="facebook"] a[href="/reel/?s=tab"],
+html[data-productivo="facebook"] a[href*="/reels/"][role="link"][aria-label] {
+  display: none !important;
+}

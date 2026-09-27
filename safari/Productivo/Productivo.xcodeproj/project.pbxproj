@@ -1,0 +1,621 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 110;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A0A896133069A1660004AE5C /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0A896123069A1660004AE5C /* AppDelegate.swift */; };
+		A0A896173069A1660004AE5C /* Main.html in Resources */ = {isa = PBXBuildFile; fileRef = A0A896153069A1660004AE5C /* Main.html */; };
+		A0A896193069A1660004AE5C /* Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = A0A896183069A1660004AE5C /* Icon.png */; };
+		A0A8961B3069A1660004AE5C /* Style.css in Resources */ = {isa = PBXBuildFile; fileRef = A0A8961A3069A1660004AE5C /* Style.css */; };
+		A0A8961D3069A1660004AE5C /* Script.js in Resources */ = {isa = PBXBuildFile; fileRef = A0A8961C3069A1660004AE5C /* Script.js */; };
+		A0A8961F3069A1660004AE5C /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0A8961E3069A1660004AE5C /* ViewController.swift */; };
+		A0A896223069A1660004AE5C /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = A0A896203069A1660004AE5C /* Main.storyboard */; };
+		A0A896243069A1680004AE5C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A0A896233069A1680004AE5C /* Assets.xcassets */; };
+		A0A8962B3069A1680004AE5C /* Productivo Extension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A0A8962A3069A1680004AE5C /* Productivo Extension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		A0A896303069A1680004AE5C /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0A8962F3069A1680004AE5C /* SafariWebExtensionHandler.swift */; };
+		A0A896483069A1680004AE5C /* popup.js in Resources */ = {isa = PBXBuildFile; fileRef = A0A8963C3069A1680004AE5C /* popup.js */; };
+		A0A896493069A1680004AE5C /* background.js in Resources */ = {isa = PBXBuildFile; fileRef = A0A8963D3069A1680004AE5C /* background.js */; };
+		A0A8964A3069A1680004AE5C /* popup.html in Resources */ = {isa = PBXBuildFile; fileRef = A0A8963E3069A1680004AE5C /* popup.html */; };
+		A0A8964B3069A1680004AE5C /* options.js in Resources */ = {isa = PBXBuildFile; fileRef = A0A8963F3069A1680004AE5C /* options.js */; };
+		A0A8964C3069A1680004AE5C /* blocked.js in Resources */ = {isa = PBXBuildFile; fileRef = A0A896403069A1680004AE5C /* blocked.js */; };
+		A0A8964D3069A1680004AE5C /* ui.css in Resources */ = {isa = PBXBuildFile; fileRef = A0A896413069A1680004AE5C /* ui.css */; };
+		A0A8964E3069A1680004AE5C /* icons in Resources */ = {isa = PBXBuildFile; fileRef = A0A896423069A1680004AE5C /* icons */; };
+		A0A8964F3069A1680004AE5C /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = A0A896433069A1680004AE5C /* manifest.json */; };
+		A0A896503069A1680004AE5C /* hide.css in Resources */ = {isa = PBXBuildFile; fileRef = A0A896443069A1680004AE5C /* hide.css */; };
+		A0A896513069A1680004AE5C /* options.html in Resources */ = {isa = PBXBuildFile; fileRef = A0A896453069A1680004AE5C /* options.html */; };
+		A0A896523069A1680004AE5C /* content.js in Resources */ = {isa = PBXBuildFile; fileRef = A0A896463069A1680004AE5C /* content.js */; };
+		A0A896533069A1680004AE5C /* blocked.html in Resources */ = {isa = PBXBuildFile; fileRef = A0A896473069A1680004AE5C /* blocked.html */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A0A8962C3069A1680004AE5C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A0A896073069A1660004AE5C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A0A896293069A1680004AE5C;
+			remoteInfo = "Productivo Extension";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		A0A896373069A1680004AE5C /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			dstPath = "";
+			dstSubfolder = PlugIns;
+			files = (
+				A0A8962B3069A1680004AE5C /* Productivo Extension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		A0A8960F3069A1660004AE5C /* Productivo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Productivo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A0A896123069A1660004AE5C /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		A0A896163069A1660004AE5C /* Base */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = Base; path = Base.lproj/Main.html; sourceTree = "<group>"; };
+		A0A896183069A1660004AE5C /* Icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Icon.png; sourceTree = "<group>"; };
+		A0A8961A3069A1660004AE5C /* Style.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = Style.css; sourceTree = "<group>"; };
+		A0A8961C3069A1660004AE5C /* Script.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = Script.js; sourceTree = "<group>"; };
+		A0A8961E3069A1660004AE5C /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
+		A0A896213069A1660004AE5C /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		A0A896233069A1680004AE5C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A0A896253069A1680004AE5C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A0A8962A3069A1680004AE5C /* Productivo Extension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "Productivo Extension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		A0A8962F3069A1680004AE5C /* SafariWebExtensionHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariWebExtensionHandler.swift; sourceTree = "<group>"; };
+		A0A896313069A1680004AE5C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A0A8963C3069A1680004AE5C /* popup.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = popup.js; path = Resources/popup.js; sourceTree = "<group>"; };
+		A0A8963D3069A1680004AE5C /* background.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = background.js; path = Resources/background.js; sourceTree = "<group>"; };
+		A0A8963E3069A1680004AE5C /* popup.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = popup.html; path = Resources/popup.html; sourceTree = "<group>"; };
+		A0A8963F3069A1680004AE5C /* options.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = options.js; path = Resources/options.js; sourceTree = "<group>"; };
+		A0A896403069A1680004AE5C /* blocked.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = blocked.js; path = Resources/blocked.js; sourceTree = "<group>"; };
+		A0A896413069A1680004AE5C /* ui.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; name = ui.css; path = Resources/ui.css; sourceTree = "<group>"; };
+		A0A896423069A1680004AE5C /* icons */ = {isa = PBXFileReference; lastKnownFileType = folder; name = icons; path = Resources/icons; sourceTree = "<group>"; };
+		A0A896433069A1680004AE5C /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = manifest.json; path = Resources/manifest.json; sourceTree = "<group>"; };
+		A0A896443069A1680004AE5C /* hide.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; name = hide.css; path = Resources/hide.css; sourceTree = "<group>"; };
+		A0A896453069A1680004AE5C /* options.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = options.html; path = Resources/options.html; sourceTree = "<group>"; };
+		A0A896463069A1680004AE5C /* content.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = content.js; path = Resources/content.js; sourceTree = "<group>"; };
+		A0A896473069A1680004AE5C /* blocked.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = blocked.html; path = Resources/blocked.html; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A0A8960C3069A1660004AE5C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
+		A0A896273069A1680004AE5C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A0A896063069A1660004AE5C = {
+			isa = PBXGroup;
+			children = (
+				A0A896113069A1660004AE5C /* Productivo */,
+				A0A8962E3069A1680004AE5C /* Productivo Extension */,
+				A0A896103069A1660004AE5C /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A0A896103069A1660004AE5C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A0A8960F3069A1660004AE5C /* Productivo.app */,
+				A0A8962A3069A1680004AE5C /* Productivo Extension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A0A896113069A1660004AE5C /* Productivo */ = {
+			isa = PBXGroup;
+			children = (
+				A0A896123069A1660004AE5C /* AppDelegate.swift */,
+				A0A8961E3069A1660004AE5C /* ViewController.swift */,
+				A0A896203069A1660004AE5C /* Main.storyboard */,
+				A0A896233069A1680004AE5C /* Assets.xcassets */,
+				A0A896253069A1680004AE5C /* Info.plist */,
+				A0A896143069A1660004AE5C /* Resources */,
+			);
+			path = Productivo;
+			sourceTree = "<group>";
+		};
+		A0A896143069A1660004AE5C /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				A0A896153069A1660004AE5C /* Main.html */,
+				A0A896183069A1660004AE5C /* Icon.png */,
+				A0A8961A3069A1660004AE5C /* Style.css */,
+				A0A8961C3069A1660004AE5C /* Script.js */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		A0A8962E3069A1680004AE5C /* Productivo Extension */ = {
+			isa = PBXGroup;
+			children = (
+				A0A8963B3069A1680004AE5C /* Resources */,
+				A0A8962F3069A1680004AE5C /* SafariWebExtensionHandler.swift */,
+				A0A896313069A1680004AE5C /* Info.plist */,
+			);
+			path = "Productivo Extension";
+			sourceTree = "<group>";
+		};
+		A0A8963B3069A1680004AE5C /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				A0A8963C3069A1680004AE5C /* popup.js */,
+				A0A8963D3069A1680004AE5C /* background.js */,
+				A0A8963E3069A1680004AE5C /* popup.html */,
+				A0A8963F3069A1680004AE5C /* options.js */,
+				A0A896403069A1680004AE5C /* blocked.js */,
+				A0A896413069A1680004AE5C /* ui.css */,
+				A0A896423069A1680004AE5C /* icons */,
+				A0A896433069A1680004AE5C /* manifest.json */,
+				A0A896443069A1680004AE5C /* hide.css */,
+				A0A896453069A1680004AE5C /* options.html */,
+				A0A896463069A1680004AE5C /* content.js */,
+				A0A896473069A1680004AE5C /* blocked.html */,
+			);
+			name = Resources;
+			path = "Productivo Extension";
+			sourceTree = SOURCE_ROOT;
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A0A8960E3069A1660004AE5C /* Productivo */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A0A896383069A1680004AE5C /* Build configuration list for PBXNativeTarget "Productivo" */;
+			buildPhases = (
+				A0A8960B3069A1660004AE5C /* Sources */,
+				A0A8960C3069A1660004AE5C /* Frameworks */,
+				A0A8960D3069A1660004AE5C /* Resources */,
+				A0A896373069A1680004AE5C /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A0A8962D3069A1680004AE5C /* PBXTargetDependency */,
+			);
+			name = Productivo;
+			productName = Productivo;
+			productReference = A0A8960F3069A1660004AE5C /* Productivo.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A0A896293069A1680004AE5C /* Productivo Extension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A0A896343069A1680004AE5C /* Build configuration list for PBXNativeTarget "Productivo Extension" */;
+			buildPhases = (
+				A0A896263069A1680004AE5C /* Sources */,
+				A0A896273069A1680004AE5C /* Frameworks */,
+				A0A896283069A1680004AE5C /* Resources */,
+			);
+			buildRules = (
+			);
+			name = "Productivo Extension";
+			productName = "Productivo Extension";
+			productReference = A0A8962A3069A1680004AE5C /* Productivo Extension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A0A896073069A1660004AE5C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2700;
+				LastUpgradeCheck = 2700;
+				TargetAttributes = {
+					A0A8960E3069A1660004AE5C = {
+						CreatedOnToolsVersion = 27.0;
+					};
+					A0A896293069A1680004AE5C = {
+						CreatedOnToolsVersion = 27.0;
+					};
+				};
+			};
+			buildConfigurationList = A0A8960A3069A1660004AE5C /* Build configuration list for PBXProject "Productivo" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A0A896063069A1660004AE5C;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = A0A896103069A1660004AE5C /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A0A8960E3069A1660004AE5C /* Productivo */,
+				A0A896293069A1680004AE5C /* Productivo Extension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A0A8960D3069A1660004AE5C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+				A0A896193069A1660004AE5C /* Icon.png in Resources */,
+				A0A896223069A1660004AE5C /* Main.storyboard in Resources */,
+				A0A8961D3069A1660004AE5C /* Script.js in Resources */,
+				A0A896173069A1660004AE5C /* Main.html in Resources */,
+				A0A896243069A1680004AE5C /* Assets.xcassets in Resources */,
+				A0A8961B3069A1660004AE5C /* Style.css in Resources */,
+			);
+		};
+		A0A896283069A1680004AE5C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+				A0A896493069A1680004AE5C /* background.js in Resources */,
+				A0A896523069A1680004AE5C /* content.js in Resources */,
+				A0A8964D3069A1680004AE5C /* ui.css in Resources */,
+				A0A896503069A1680004AE5C /* hide.css in Resources */,
+				A0A8964B3069A1680004AE5C /* options.js in Resources */,
+				A0A8964A3069A1680004AE5C /* popup.html in Resources */,
+				A0A8964F3069A1680004AE5C /* manifest.json in Resources */,
+				A0A896533069A1680004AE5C /* blocked.html in Resources */,
+				A0A896483069A1680004AE5C /* popup.js in Resources */,
+				A0A896513069A1680004AE5C /* options.html in Resources */,
+				A0A8964E3069A1680004AE5C /* icons in Resources */,
+				A0A8964C3069A1680004AE5C /* blocked.js in Resources */,
+			);
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A0A8960B3069A1660004AE5C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+				A0A8961F3069A1660004AE5C /* ViewController.swift in Sources */,
+				A0A896133069A1660004AE5C /* AppDelegate.swift in Sources */,
+			);
+		};
+		A0A896263069A1680004AE5C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+				A0A896303069A1680004AE5C /* SafariWebExtensionHandler.swift in Sources */,
+			);
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A0A8962D3069A1680004AE5C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A0A896293069A1680004AE5C /* Productivo Extension */;
+			targetProxy = A0A8962C3069A1680004AE5C /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		A0A896153069A1660004AE5C /* Main.html */ = {
+			isa = PBXVariantGroup;
+			children = (
+				A0A896163069A1660004AE5C /* Base */,
+			);
+			name = Main.html;
+			sourceTree = "<group>";
+		};
+		A0A896203069A1660004AE5C /* Main.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				A0A896213069A1660004AE5C /* Base */,
+			);
+			name = Main.storyboard;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		A0A896323069A1680004AE5C /* Debug configuration for PBXProject "Productivo" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		A0A896333069A1680004AE5C /* Release configuration for PBXProject "Productivo" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		A0A896353069A1680004AE5C /* Debug configuration for PBXNativeTarget "Productivo Extension" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Productivo Extension/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Productivo Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.nihalmitta.productivo.Extension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		A0A896363069A1680004AE5C /* Release configuration for PBXNativeTarget "Productivo Extension" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Productivo Extension/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Productivo Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.nihalmitta.productivo.Extension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		A0A896393069A1680004AE5C /* Debug configuration for PBXNativeTarget "Productivo" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Productivo/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Productivo;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSMainStoryboardFile = Main;
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				INFOPLIST_KEY_NSViewGestureRecognizerIsExclusive = NO;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.nihalmitta.productivo;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		A0A8963A3069A1680004AE5C /* Release configuration for PBXNativeTarget "Productivo" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Productivo/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Productivo;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSMainStoryboardFile = Main;
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				INFOPLIST_KEY_NSViewGestureRecognizerIsExclusive = NO;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.nihalmitta.productivo;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A0A8960A3069A1660004AE5C /* Build configuration list for PBXProject "Productivo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A0A896323069A1680004AE5C /* Debug configuration for PBXProject "Productivo" */,
+				A0A896333069A1680004AE5C /* Release configuration for PBXProject "Productivo" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		A0A896343069A1680004AE5C /* Build configuration list for PBXNativeTarget "Productivo Extension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A0A896353069A1680004AE5C /* Debug configuration for PBXNativeTarget "Productivo Extension" */,
+				A0A896363069A1680004AE5C /* Release configuration for PBXNativeTarget "Productivo Extension" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		A0A896383069A1680004AE5C /* Build configuration list for PBXNativeTarget "Productivo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A0A896393069A1680004AE5C /* Debug configuration for PBXNativeTarget "Productivo" */,
+				A0A8963A3069A1680004AE5C /* Release configuration for PBXNativeTarget "Productivo" */,
+			);
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A0A896073069A1660004AE5C /* Project object */;
+	validationLevel = 1;
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Productivo</title>
+  <link rel="stylesheet" href="ui.css">
+  <style>
+    body { width: 340px; padding: 16px; }
+    header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+    h1 { font-size: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px; }
+    .stat b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+    .stat span { font-size: 12px; color: var(--muted); }
+    h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 14px 0 6px; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    li { padding: 6px 0; border-top: 1px solid var(--line); font-size: 12.5px; }
+    li .what { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    li .why { color: var(--muted); }
+    .tag { font-size: 11px; font-weight: 600; margin-right: 4px; }
+    .tag.block { color: var(--danger); }
+    .tag.allow { color: var(--accent); }
+    #channel { margin-bottom: 4px; }
+    #channel button { width: 100%; }
+    footer { margin-top: 14px; display: flex; justify-content: flex-end; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Today</h1>
+    <a href="options.html" target="_blank" class="muted">Settings</a>
+  </header>
+  <div class="grid">
+    <div class="stat"><b id="s-blocked">0</b><span>pages blocked</span></div>
+    <div class="stat"><b id="s-videos">0</b><span>videos blocked</span></div>
+    <div class="stat"><b id="s-reels">0</b><span>reels used</span></div>
+  </div>
+  <div id="channel" hidden><button id="block-channel" class="danger"></button></div>
+  <h2>Recent</h2>
+  <ul id="log"></ul>
+  <script src="popup.js"></script>
+</body>
+</html>
