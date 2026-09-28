@@ -25,12 +25,26 @@ const externalVideoId = (() => {
   return /(^|\.)youtube\.com$/.test(from) ? null : entry.videoId;
 })();
 
+let blockedAway = false;
+
 function showBlock(reason, fromVerdict) {
   api.runtime.sendMessage({ type: "blockedShown", href: location.href, reason, fromVerdict });
   const target = api.runtime.getURL("blocked.html") +
     `?reason=${encodeURIComponent(reason)}&from=${encodeURIComponent(location.href)}`;
+  document.querySelectorAll("video").forEach((v) => v.pause());
+  // Going back from the block page must load the previous page fresh. Safari would
+  // otherwise restore this page from its back/forward cache with the blocked video
+  // still on screen. An unload listener keeps the page out of that cache.
+  blockedAway = true;
+  window.addEventListener("unload", () => {});
   location.replace(target);
 }
+
+// Fallback if Safari restores the page from its cache anyway: reload it so the
+// address shown and the content match, and the checks run again.
+window.addEventListener("pageshow", (e) => {
+  if (e.persisted && blockedAway) location.reload();
+});
 
 // ---------- YouTube: hold the player until the video has a verdict ----------
 
