@@ -46,21 +46,73 @@ window.addEventListener("pageshow", (e) => {
   if (e.persisted && blockedAway) location.reload();
 });
 
-// ---------- YouTube: hold the player until the video has a verdict ----------
+// ---------- YouTube: cover instead of redirect ----------
+// On YouTube a block never leaves the page: going back from a separate block page let
+// Safari restore the blocked video from its back/forward cache. Instead the player (or,
+// for Shorts and blocked feeds, the page below the top bar) is covered and every video
+// is kept paused. The user leaves with the back button or search.
 
-let pauseTimer = null;
+let cover = null; // { mode: "player" | "page", text }
+let coverTimer = null;
 
-function holdPlayer(on) {
-  root.classList.toggle("pv-pending", on);
-  clearInterval(pauseTimer);
-  if (on) {
-    const pauseAll = () =>
-      document.querySelectorAll("video").forEach((v) => {
-        if (!v.paused) v.pause();
-      });
-    pauseAll();
-    pauseTimer = setInterval(pauseAll, 150);
+function playerContainer() {
+  return (
+    document.querySelector("ytd-watch-flexy #player-container-outer") ||
+    document.querySelector("ytd-watch-flexy #player-container") ||
+    document.querySelector("ytd-watch-flexy #player")
+  );
+}
+
+// Keeps the cover in place (YouTube re-renders often) and every video paused.
+function enforceCover() {
+  document.querySelectorAll("video").forEach((v) => {
+    if (!v.paused) v.pause();
+  });
+  let el = document.getElementById("pv-cover");
+  if (!el) {
+    // Built from elements: YouTube's Trusted Types policy rejects innerHTML.
+    el = document.createElement("div");
+    el.id = "pv-cover";
+    const inner = document.createElement("div");
+    inner.className = "pv-cover-inner";
+    for (const cls of ["pv-cover-title", "pv-cover-text"]) {
+      const d = document.createElement("div");
+      d.className = cls;
+      inner.append(d);
+    }
+    el.append(inner);
   }
+  const parent = cover.mode === "player" ? playerContainer() : document.documentElement;
+  if (!parent) return;
+  if (el.parentNode !== parent) {
+    if (cover.mode === "player" && getComputedStyle(parent).position === "static") parent.style.position = "relative";
+    parent.append(el);
+  }
+  el.className = `pv-cover-${cover.mode}${cover.blocked ? " pv-cover-blocked" : ""}`;
+  el.querySelector(".pv-cover-title").textContent = cover.blocked ? "Not this one." : "";
+  el.querySelector(".pv-cover-text").textContent = cover.text;
+}
+
+function setCover(next) {
+  cover = next;
+  root.classList.toggle("pv-pending", Boolean(next));
+  clearInterval(coverTimer);
+  if (next) {
+    enforceCover();
+    coverTimer = setInterval(enforceCover, 150);
+  } else {
+    document.getElementById("pv-cover")?.remove();
+  }
+}
+
+// Blocks the current YouTube page in place, or leaves for the block page on other sites.
+function block(reason, { video = false, logAsVerdict = false } = {}) {
+  if (site !== "youtube") {
+    showBlock(reason, logAsVerdict);
+    return;
+  }
+  api.runtime.sendMessage({ type: "blockedShown", href: location.href, reason, fromVerdict: logAsVerdict });
+  setCover({ mode: video ? "player" : "page", text: reason, blocked: true });
 }
 
 function turnOffAutoplay() {
@@ -80,15 +132,16 @@ async function check() {
   // Rules that don't depend on settings block right away, before the page renders.
   const quick = evaluate(href, { allowSubscriptionsFeed: true });
   if (quick.action === "block") {
-    showBlock(quick.reason, false);
+    pendingVideo = null;
+    block(quick.reason);
     return;
   }
   if (quick.action === "classify") {
     pendingVideo = quick.videoId;
-    holdPlayer(true);
+    setCover({ mode: "player", text: "Checking this video…" });
   } else {
     pendingVideo = null;
-    holdPlayer(false);
+    setCover(null);
   }
 
   let decision;
@@ -105,12 +158,12 @@ async function check() {
   if (!samePage) return;
 
   if (decision?.action === "block") {
-    holdPlayer(false);
-    showBlock(decision.reason, quick.action === "classify" && !decision.timeRule);
+    const video = quick.action === "classify" && !decision.timeRule;
+    block(decision.reason, { video, logAsVerdict: video });
     return;
   }
   if (quick.action === "classify" && pendingVideo === quick.videoId) {
-    holdPlayer(false);
+    setCover(null);
     turnOffAutoplay();
   }
 }

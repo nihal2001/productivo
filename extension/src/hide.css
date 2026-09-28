@@ -46,23 +46,39 @@ html[data-pv-recs] #pv-home-note {
   color: var(--yt-spec-text-secondary, #606060);
 }
 
-/* While a video is being checked: hide the player and show a small notice */
+/* While a video is being checked or is blocked: hide the player and cover it.
+   Blocked Shorts and feeds get the same cover over the page, below the top bar. */
 html.pv-pending #movie_player,
-html.pv-pending ytd-player video {
+html.pv-pending ytd-player video,
+html.pv-pending ytd-shorts video {
   visibility: hidden !important;
 }
-html.pv-pending ytd-watch-flexy #player-container-outer::after,
-html.pv-pending ytd-watch-flexy #player-container::after {
-  content: "Checking this video…";
-  position: absolute;
-  inset: 0;
+#pv-cover {
   display: grid;
   place-items: center;
-  font: 500 15px -apple-system, "Roboto", sans-serif;
-  color: #aaa;
+  text-align: center;
   background: #0f0f0f;
-  z-index: 10;
+  color: #aaa;
+  font: 500 15px/1.5 -apple-system, BlinkMacSystemFont, "Roboto", sans-serif;
 }
+#pv-cover.pv-cover-player {
+  position: absolute;
+  inset: 0;
+  z-index: 1000;
+  border-radius: 12px;
+}
+#pv-cover.pv-cover-page {
+  position: fixed;
+  inset: 56px 0 0 0; /* leave YouTube's top bar usable */
+  z-index: 2147483646;
+  background: var(--yt-spec-base-background, #fff);
+  color: var(--yt-spec-text-secondary, #606060);
+}
+#pv-cover .pv-cover-inner { max-width: 460px; padding: 24px; }
+#pv-cover .pv-cover-title { font-size: 22px; font-weight: 600; margin-bottom: 8px; color: #f1f1f1; }
+#pv-cover.pv-cover-page .pv-cover-title { color: var(--yt-spec-text-primary, #0f0f0f); }
+#pv-cover .pv-cover-title:empty { display: none; }
+#pv-cover.pv-cover-blocked .pv-cover-text { font-size: 16px; }
 
 /* ---------- Reddit (post pages): hide recommendations around the post ---------- */
 
