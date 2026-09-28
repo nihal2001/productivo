@@ -34,6 +34,8 @@ test("instagram", () => {
   assert.equal(a("https://www.instagram.com/reels/"), "block");
   assert.equal(a("https://www.instagram.com/p/Cxyz/"), "allow");
   assert.equal(a("https://www.instagram.com/direct/inbox/"), "allow");
+  assert.equal(a("https://www.instagram.com/stories/nev.iee/"), "allow");
+  assert.equal(a("https://www.instagram.com/stories/nev.iee/3712345678901234567/?r=1"), "allow");
   assert.deepEqual(evaluate("https://www.instagram.com/reel/Cabc/?igsh=1", DEFAULTS), { action: "reel", reelId: "ig:Cabc" });
 });
 

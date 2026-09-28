@@ -8,7 +8,7 @@ A Safari (and Chrome) extension that blocks short-form and feed content while le
 |---|---|---|
 | YouTube | Search, channels, videos that pass the video check, recommendations if you turn them on | Shorts (every URL and shelf), home feed, trending/explore, subscriptions feed, up-next sidebar, end screens, autoplay |
 | Reddit | Single posts, share links, search, messages | Home, r/all, r/popular, subreddit front pages |
-| Instagram | Posts, DMs, profiles, one reel per link | Home feed, Explore, Reels tab, Stories |
+| Instagram | Posts, Stories, DMs, profiles, one reel per link | Home feed, Explore, Reels tab |
 | Facebook | Posts, single videos, Messenger, groups, events, one reel per link | News Feed, Watch, Reels tab, Stories |
 
 **YouTube video check** (every `/watch` page; the player stays hidden until it finishes):

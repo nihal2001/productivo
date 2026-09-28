@@ -75,8 +75,7 @@ function instagram(path) {
   if (path === "/reels") return block("The Instagram Reels feed is blocked.");
   if (path === "/") return block("The Instagram feed is blocked. Direct links and DMs still open.");
   if (/^\/explore(\/|$)/.test(path)) return block("Instagram Explore is blocked.");
-  if (/^\/stories(\/|$)/.test(path)) return block("Instagram Stories are blocked.");
-  // Posts (/p/), DMs (/direct/), account pages and profiles are allowed.
+  // Posts (/p/), stories, DMs (/direct/), account pages and profiles are allowed.
   return allow;
 }
 
