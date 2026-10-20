@@ -57,7 +57,7 @@
 
     <section class="card">
       <h2>Jev video check</h2>
-      <p class="hint">Every YouTube video that gets past your channel and length rules is sent to TypeSafe Jev. It's blocked when any rule below matches.</p>
+      <p class="hint">Every YouTube video that gets past your channel lists is sent to TypeSafe Jev. Music (YouTube's Music category) is always allowed. A video is blocked when any block rule below matches.</p>
       <div class="field row">
         <input type="checkbox" id="jevPaused"><label for="jevPaused">Pause Jev</label>
       </div>
@@ -79,16 +79,12 @@
       <div class="field">
         <div class="label-row"><label for="jevRules">Block when any rule matches</label><span id="r-status" class="hint json-status"></span></div>
         <textarea id="jevRules" class="code" spellcheck="false"></textarea>
-        <p class="hint">For a choice question, list options in <code>is</code> and their probabilities are added up. For a score, the score is compared. For a yes/no question, the probability of true is compared. Use <code>atLeast</code> or <code>below</code>.</p>
+        <p class="hint">For a choice question, list options in <code>is</code> and their probabilities are added up. For a score, the score is compared. For a yes/no question, the probability of true is compared. Use <code>atLeast</code> or <code>below</code>. Add <code>"allow": true</code> to a rule to let a video through whenever it matches, even if a block rule matches too.</p>
       </div>
     </section>
 
     <section class="card">
       <h2>YouTube</h2>
-      <div class="field">
-        <label for="minVideoSeconds">Block videos shorter than (seconds)</label>
-        <input type="number" id="minVideoSeconds" min="0" step="1">
-      </div>
       <div class="field">
         <label for="blockedChannels">Blocked channels</label>
         <textarea id="blockedChannels" placeholder="One channel name or ID per line"></textarea>

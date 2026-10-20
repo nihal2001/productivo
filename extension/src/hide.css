@@ -74,6 +74,18 @@ html.pv-pending ytd-shorts video {
   background: var(--yt-spec-base-background, #fff);
   color: var(--yt-spec-text-secondary, #606060);
 }
+/* Reddit, Instagram and Facebook: the whole page. */
+html:not([data-productivo="youtube"]) #pv-cover.pv-cover-page {
+  inset: 0;
+  background: #f6f5f2;
+  color: #6b6862;
+}
+html:not([data-productivo="youtube"]) #pv-cover.pv-cover-page .pv-cover-title { color: #1c1b19; }
+@media (prefers-color-scheme: dark) {
+  html:not([data-productivo="youtube"]) #pv-cover.pv-cover-page { background: #161615; color: #9c9992; }
+  html:not([data-productivo="youtube"]) #pv-cover.pv-cover-page .pv-cover-title { color: #ecebe7; }
+}
+html.pv-blocking, html.pv-blocking body { overflow: hidden !important; }
 #pv-cover .pv-cover-inner { max-width: 460px; padding: 24px; }
 #pv-cover .pv-cover-title { font-size: 22px; font-weight: 600; margin-bottom: 8px; color: #f1f1f1; }
 #pv-cover.pv-cover-page .pv-cover-title { color: var(--yt-spec-text-primary, #0f0f0f); }

@@ -16,6 +16,7 @@ test("youtube", () => {
   assert.equal(a("https://www.youtube.com/results?search_query=x"), "allow");
   assert.deepEqual(evaluate("https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=3", DEFAULTS), { action: "classify", videoId: "dQw4w9WgXcQ" });
   assert.equal(a("https://m.youtube.com/shorts/x"), "block");
+  assert.equal(a("https://music.youtube.com/watch?v=abc"), "allow"); // YouTube Music is left alone
 });
 
 test("reddit", () => {
@@ -51,7 +52,8 @@ test("facebook", () => {
 const meta = (o) => ({ videoId: "x", title: "", channel: "C", channelId: "UC1", lengthSeconds: 900, isLive: false, keywords: [], description: "", category: "", ...o });
 
 test("video hard rules", () => {
-  assert.equal(hardRules(meta({ lengthSeconds: 45 }), DEFAULTS).verdict, "block");
+  assert.equal(hardRules(meta({ lengthSeconds: 45 }), DEFAULTS).verdict, "undecided"); // short videos go to Jev
+  assert.equal(hardRules(meta({ category: "Music", title: "Best of 2026 mix" }), DEFAULTS).verdict, "allow");
   assert.equal(hardRules(meta({}), { ...DEFAULTS, blockedChannels: ["uc1"] }).verdict, "block");
   assert.equal(hardRules(meta({ lengthSeconds: 30 }), { ...DEFAULTS, allowedChannels: ["C"] }).verdict, "allow");
   const r = hardRules(meta({ title: "Michael Scott being iconic for 10 minutes" }), DEFAULTS);
@@ -82,6 +84,15 @@ test("jev rules", () => {
   assert.equal(evaluateRules(lecture, DEFAULT_RULES).block, false);
   assert.equal(evaluateRules({ ...lecture, binge_risk: { type: "score", score: 1.5 } }, DEFAULT_RULES).block, true);
   assert.equal(evaluateRules({ ...lecture, learns_something: { type: "noul", noul: 0.2 } }, DEFAULT_RULES).block, true);
+
+  const song = {
+    format: { type: "choice", choice: "music", probabilities: { music: 0.8, youtube_slop: 0.1 } },
+    binge_risk: { type: "score", score: 1.8 },
+    learns_something: { type: "noul", noul: 0.05 },
+  };
+  const r2 = evaluateRules(song, DEFAULT_RULES);
+  assert.equal(r2.block, false); // the music allow rule wins over binge_risk and learns_something
+  assert.match(r2.allowedBy, /format is music: 80%/);
 
   assert.ok(parseRules(DEFAULT_RULES, DEFAULT_QUESTIONS).rules);
   assert.match(parseRules([{ question: "nope", atLeast: 1 }], DEFAULT_QUESTIONS).error, /No question/);

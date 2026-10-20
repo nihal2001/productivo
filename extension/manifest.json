@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Productivo",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Blocks Shorts, TV compilations and endless feeds while letting direct links and long-form videos through.",
   "icons": {
     "48": "icons/icon-48.png",
@@ -50,21 +50,6 @@
         "hide.css"
       ],
       "run_at": "document_start"
-    }
-  ],
-  "web_accessible_resources": [
-    {
-      "resources": [
-        "blocked.html",
-        "blocked.js",
-        "ui.css"
-      ],
-      "matches": [
-        "*://*.youtube.com/*",
-        "*://*.reddit.com/*",
-        "*://*.instagram.com/*",
-        "*://*.facebook.com/*"
-      ]
     }
   ],
   "commands": {

@@ -7,6 +7,7 @@
 
 export function siteOf(host) {
   host = host.replace(/^(www|m|old|new)\./, "");
+  if (host === "music.youtube.com") return null; // YouTube Music is left alone
   if (host === "youtube.com" || host.endsWith(".youtube.com")) return "youtube";
   if (host === "reddit.com" || host.endsWith(".reddit.com")) return "reddit";
   if (host === "instagram.com" || host.endsWith(".instagram.com")) return "instagram";

@@ -10,7 +10,7 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 
 const options = {
-  entryPoints: ["background", "content", "popup", "options", "blocked"].map((n) => `${src}/${n}.js`),
+  entryPoints: ["background", "content", "popup", "options"].map((n) => `${src}/${n}.js`),
   outdir: out,
   bundle: true,
   format: "iife",
@@ -19,7 +19,7 @@ const options = {
   logLevel: "info",
 };
 
-for (const f of ["popup.html", "options.html", "blocked.html", "popup.css", "jev.css", "ui.css", "hide.css"]) cpSync(`${src}/${f}`, `${out}/${f}`);
+for (const f of ["popup.html", "options.html", "popup.css", "jev.css", "ui.css", "hide.css"]) cpSync(`${src}/${f}`, `${out}/${f}`);
 cpSync("extension/manifest.json", `${out}/manifest.json`);
 cpSync("extension/icons", `${out}/icons`, { recursive: true });
 

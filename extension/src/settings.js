@@ -1,7 +1,7 @@
 // Settings with a cooling-off period: changes that make the blocker stricter apply
 // immediately, changes that loosen it wait LOOSEN_DELAY_MS before taking effect.
 
-import { DEFAULT_QUESTIONS, DEFAULT_RULES, DEFAULT_TEMPLATE } from "./jev.js";
+import { DEFAULT_QUESTIONS, DEFAULT_RULES, DEFAULT_TEMPLATE, MUSIC_ALLOW_RULE } from "./jev.js";
 
 const api = globalThis.browser ?? globalThis.chrome;
 
@@ -24,7 +24,6 @@ export const DEFAULTS = {
   allowRecommendations: false, // YouTube home feed, up next and end screens
   dailyReelLimit: 5,
   quietHours: { from: "", to: "" }, // "HH:MM"; all four sites are blocked in between
-  minVideoSeconds: 61, // anything this short or shorter is treated as a Short
 };
 
 // Returns true when changing `key` from `oldV` to `newV` would make blocking weaker.
@@ -49,8 +48,6 @@ function loosens(key, oldV, newV) {
       return !oldV && newV;
     case "dailyReelLimit":
       return newV > oldV;
-    case "minVideoSeconds":
-      return newV < oldV;
     case "quietHours":
       return Boolean(oldV?.from && oldV?.to); // turning them on is instant; changing or removing waits
     default:
@@ -68,7 +65,25 @@ async function applyChanges(current, changes) {
   return next;
 }
 
+// Adds the music allow rule to rule lists saved before it existed (requested 2026-10-20).
+const MUSIC_RULE_MIGRATION_ID = "2026-10-20-music";
+function withMusicRule(rules) {
+  if (!Array.isArray(rules) || rules.some((r) => r.allow && r.is?.includes("music"))) return rules;
+  return [MUSIC_ALLOW_RULE, ...rules];
+}
+async function migrateMusicRule() {
+  const { settings, pending, migratedMusicRule } = await api.storage.local.get(["settings", "pending", "migratedMusicRule"]);
+  if (migratedMusicRule === MUSIC_RULE_MIGRATION_ID) return;
+  const update = { migratedMusicRule: MUSIC_RULE_MIGRATION_ID, verdicts: {} }; // re-check with the new rule
+  if (settings?.jevRules) update.settings = { ...settings, jevRules: withMusicRule(settings.jevRules) };
+  if (pending?.changes?.jevRules) {
+    update.pending = { ...pending, changes: { ...pending.changes, jevRules: withMusicRule(pending.changes.jevRules) } };
+  }
+  await api.storage.local.set(update);
+}
+
 export async function getSettings() {
+  await migrateMusicRule();
   const { settings = {}, pending = null, appliedPendingOnce } = await api.storage.local.get([
     "settings",
     "pending",

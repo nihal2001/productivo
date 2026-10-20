@@ -37,11 +37,14 @@ export const DEFAULT_QUESTIONS = {
   },
 };
 
-// A video is blocked when any rule matches.
+// A video is blocked when any rule matches, unless a rule marked "allow": true matches first.
 //   choice: "is" lists options; their probabilities are added up.
 //   score:  compares the score.
 //   noul:   compares the probability of true.
+export const MUSIC_ALLOW_RULE = { question: "format", is: ["music"], atLeast: 0.5, allow: true };
+
 export const DEFAULT_RULES = [
+  MUSIC_ALLOW_RULE,
   { question: "format", is: ["tv_or_movie_clip", "youtube_slop"], atLeast: 0.5 },
   { question: "binge_risk", atLeast: 1.4 },
   { question: "learns_something", below: 0.35 },
@@ -106,7 +109,7 @@ export async function callJev({ key, state, questions }) {
     });
   } catch (e) {
     if (e.name === "TimeoutError") throw new Error(`Jev didn't answer within ${JEV_TIMEOUT_MS / 1000} seconds.`);
-    throw new Error(`Couldn't reach Jev. Check that Safari allows this extension on api.typesafe.ai.\n${e}`);
+    throw new Error(`Couldn't reach Jev. Check that the browser allows this extension on api.typesafe.ai.\n${e}`);
   }
   const ms = Math.round(performance.now() - started);
   const body = await res.json().catch(() => null);
@@ -139,18 +142,22 @@ function describe(rule, answer, v) {
   return `${what}: ${fmt(v)} (${cmp})`;
 }
 
-// Returns { block, hits: [readable reasons] }.
+function matches(rule, answers) {
+  const a = answers?.[rule.question];
+  if (!a) return null;
+  const v = ruleValue(rule, a);
+  if (v == null) return null;
+  const hit = (rule.atLeast != null && v >= rule.atLeast) || (rule.below != null && v < rule.below);
+  return hit ? describe(rule, a, v) : null;
+}
+
+// Returns { block, hits: [readable reasons], allowedBy }. Allow rules win over block rules.
 export function evaluateRules(answers, rules) {
-  const hits = [];
-  for (const rule of rules) {
-    const a = answers?.[rule.question];
-    if (!a) continue;
-    const v = ruleValue(rule, a);
-    if (v == null) continue;
-    if ((rule.atLeast != null && v >= rule.atLeast) || (rule.below != null && v < rule.below)) {
-      hits.push(describe(rule, a, v));
-    }
+  for (const rule of rules.filter((r) => r.allow)) {
+    const hit = matches(rule, answers);
+    if (hit) return { block: false, hits: [], allowedBy: hit };
   }
+  const hits = rules.filter((r) => !r.allow).map((r) => matches(r, answers)).filter(Boolean);
   return { block: hits.length > 0, hits };
 }
 
@@ -217,7 +224,7 @@ function renderAnswer(id, def, a) {
 export function renderResult(container, entry) {
   container.replaceChildren();
   if (entry.rules) {
-    const { block, hits } = evaluateRules(entry.response.answers, entry.rules);
+    const { block, hits, allowedBy } = evaluateRules(entry.response.answers, entry.rules);
     const verdict = el("div", `verdict ${block ? "block" : "allow"}`);
     verdict.append(el("b", null, block ? "Would be blocked" : "Would be allowed"));
     if (hits.length) {
@@ -225,7 +232,7 @@ export function renderResult(container, entry) {
       hits.forEach((h) => ul.append(el("li", null, h)));
       verdict.append(ul);
     } else {
-      verdict.append(el("div", null, "No block rule matched."));
+      verdict.append(el("div", null, allowedBy ? `Allow rule matched: ${allowedBy}` : "No block rule matched."));
     }
     container.append(verdict);
   }

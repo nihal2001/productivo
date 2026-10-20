@@ -70,9 +70,7 @@ function listed(list, meta) {
 export function hardRules(meta, settings) {
   if (listed(settings.allowedChannels, meta)) return { verdict: "allow", reason: "Channel is on your allow list.", source: "rule" };
   if (listed(settings.blockedChannels, meta)) return { verdict: "block", reason: `"${meta.channel}" is on your blocked channel list.`, source: "rule" };
-  if (meta.lengthSeconds > 0 && meta.lengthSeconds < settings.minVideoSeconds && !meta.isLive) {
-    return { verdict: "block", reason: `This video is ${meta.lengthSeconds}s long. Short-form videos are blocked.`, source: "rule" };
-  }
+  if (meta.category === "Music") return { verdict: "allow", reason: "Music is always allowed.", source: "rule" };
   const text = `${meta.title}\n${meta.keywords.join(" ")}`;
   const extra = settings.blockedKeywords.filter(Boolean).map((k) => k.toLowerCase());
   const hitExtra = extra.find((k) => text.toLowerCase().includes(k));
@@ -84,10 +82,10 @@ export function hardRules(meta, settings) {
 export async function askJev(meta, settings) {
   const state = fillTemplate(settings.stateTemplate, meta);
   const { response } = await callJev({ key: settings.jevKey, state, questions: settings.jevQuestions });
-  const { block, hits } = evaluateRules(response.answers, settings.jevRules);
+  const { block, hits, allowedBy } = evaluateRules(response.answers, settings.jevRules);
   return {
     verdict: block ? "block" : "allow",
-    reason: block ? `Jev: ${hits.join("; ")}` : "Jev: no block rule matched.",
+    reason: block ? `Jev: ${hits.join("; ")}` : allowedBy ? `Jev allow rule: ${allowedBy}` : "Jev: no block rule matched.",
     source: "jev",
     answers: response.answers,
   };

@@ -25,32 +25,12 @@ const externalVideoId = (() => {
   return /(^|\.)youtube\.com$/.test(from) ? null : entry.videoId;
 })();
 
-let blockedAway = false;
-
-function showBlock(reason, fromVerdict) {
-  api.runtime.sendMessage({ type: "blockedShown", href: location.href, reason, fromVerdict });
-  const target = api.runtime.getURL("blocked.html") +
-    `?reason=${encodeURIComponent(reason)}&from=${encodeURIComponent(location.href)}`;
-  document.querySelectorAll("video").forEach((v) => v.pause());
-  // Going back from the block page must load the previous page fresh. Safari would
-  // otherwise restore this page from its back/forward cache with the blocked video
-  // still on screen. An unload listener keeps the page out of that cache.
-  blockedAway = true;
-  window.addEventListener("unload", () => {});
-  location.replace(target);
-}
-
-// Fallback if Safari restores the page from its cache anyway: reload it so the
-// address shown and the content match, and the checks run again.
-window.addEventListener("pageshow", (e) => {
-  if (e.persisted && blockedAway) location.reload();
-});
-
-// ---------- YouTube: cover instead of redirect ----------
-// On YouTube a block never leaves the page: going back from a separate block page let
-// Safari restore the blocked video from its back/forward cache. Instead the player (or,
-// for Shorts and blocked feeds, the page below the top bar) is covered and every video
-// is kept paused. The user leaves with the back button or search.
+// ---------- blocking: cover the page instead of redirecting ----------
+// A block never leaves the page: going back from a separate block page let Safari
+// restore the blocked page from its back/forward cache. Instead the page is covered and
+// every video kept paused. On YouTube a blocked video covers just the player and other
+// blocks cover the page below the top bar; on the other sites the whole page is covered.
+// The user leaves with the back button.
 
 let cover = null; // { mode: "player" | "page", text }
 let coverTimer = null;
@@ -83,6 +63,8 @@ function enforceCover() {
     el.append(inner);
   }
   const parent = cover.mode === "player" ? playerContainer() : document.documentElement;
+  // Sites re-render often; keep scrolling off while a page is blocked.
+  root.classList.toggle("pv-blocking", cover.mode !== "player" && Boolean(cover.blocked));
   if (!parent) return;
   if (el.parentNode !== parent) {
     if (cover.mode === "player" && getComputedStyle(parent).position === "static") parent.style.position = "relative";
@@ -102,15 +84,19 @@ function setCover(next) {
     coverTimer = setInterval(enforceCover, 150);
   } else {
     document.getElementById("pv-cover")?.remove();
+    root.classList.remove("pv-blocking");
   }
 }
 
-// Blocks the current YouTube page in place, or leaves for the block page on other sites.
+// The site's own keyboard shortcuts (Reddit's j/k, YouTube's space) stay off on a blocked
+// page. Browser shortcuts like back and the address bar still work.
+for (const type of ["keydown", "keypress", "keyup"]) {
+  window.addEventListener(type, (e) => {
+    if (cover?.blocked && cover.mode !== "player") e.stopImmediatePropagation();
+  }, true);
+}
+
 function block(reason, { video = false, logAsVerdict = false } = {}) {
-  if (site !== "youtube") {
-    showBlock(reason, logAsVerdict);
-    return;
-  }
   api.runtime.sendMessage({ type: "blockedShown", href: location.href, reason, fromVerdict: logAsVerdict });
   setCover({ mode: video ? "player" : "page", text: reason, blocked: true });
 }

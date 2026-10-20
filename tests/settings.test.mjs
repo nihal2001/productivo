@@ -43,3 +43,14 @@ test("quiet hours: turning on is instant, removing waits", async () => {
   assert.equal(r.settings.quietHours.from, "23:00");
   assert.ok(r.pending.changes.quietHours);
 });
+
+test("music allow rule is added to saved rules once", async () => {
+  data.migratedMusicRule = undefined;
+  data.pending = null;
+  data.settings = { ...data.settings, jevRules: [{ question: "binge_risk", atLeast: 1.4 }] };
+  const s = await getSettings();
+  assert.deepEqual(s.jevRules[0], { question: "format", is: ["music"], atLeast: 0.5, allow: true });
+  assert.equal(s.jevRules.length, 2);
+  const again = await getSettings();
+  assert.equal(again.jevRules.length, 2);
+});

@@ -4,7 +4,7 @@ const api = globalThis.browser ?? globalThis.chrome;
 
 const LISTS = ["blockedChannels", "allowedChannels", "blockedKeywords"];
 const BOOLS = ["jevPaused", "allowSubscriptionsFeed", "allowRecommendations"];
-const NUMS = ["dailyReelLimit", "minVideoSeconds"];
+const NUMS = ["dailyReelLimit"];
 const TEXTS = ["jevKey", "stateTemplate"];
 const JSONS = ["jevQuestions", "jevRules"];
 
@@ -21,7 +21,6 @@ const LABELS = {
   allowRecommendations: "YouTube recommendations",
   dailyReelLimit: "Daily reel limit",
   quietHours: "Quiet hours",
-  minVideoSeconds: "Minimum video length",
 };
 
 const $ = (id) => document.getElementById(id);
