@@ -54,7 +54,7 @@ Then in Chrome:
 
 For Brave, Edge or another Chromium browser: `CHROME_APP="Brave Browser" npm run chrome`.
 
-**Pausing Jev:** the **Pause Jev** button at the top of the popup (or the checkbox in Settings) takes effect immediately. While paused, videos are judged by the title patterns; channel lists, keywords and the Shorts length rule still apply.
+**Pausing Jev:** the **Pause Jev** button at the top of the popup (or the checkbox in Settings) takes effect immediately. While paused, videos are judged by the title patterns; channel lists, keywords and the music rule still apply.
 
 ## Jev test (in the toolbar popup)
 
