@@ -10,7 +10,10 @@ node build.mjs
 xcrun safari-web-extension-converter extension/dist --project-location safari --app-name Productivo \
   --bundle-identifier "$BUNDLE_ID" --macos-only --swift --copy-resources --no-open --no-prompt --force >/dev/null
 # The converter capitalises the app's bundle ID; the extension's must be prefixed by it.
-sed -i '' "s/com\.nihalmitta\.Productivo;/$BUNDLE_ID;/g" safari/Productivo/Productivo.xcodeproj/project.pbxproj
+# Xcode 27+ writes project.xcproj; older versions write project.pbxproj.
+for f in safari/Productivo/Productivo.xcodeproj/project.{pbxproj,xcproj}(N); do
+  sed -i '' -E "s/com\.nihalmitta\.Productivo([;\"])/$BUNDLE_ID\1/g" "$f"
+done
 
 xcodebuild -project safari/Productivo/Productivo.xcodeproj -scheme Productivo -configuration Release \
   -derivedDataPath safari/build DEVELOPMENT_TEAM="$TEAM" -allowProvisioningUpdates -quiet build 2>&1 \
