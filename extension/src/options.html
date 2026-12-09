@@ -135,6 +135,15 @@
       <div id="history"></div>
     </section>
 
+    <section class="card">
+      <div class="history-head">
+        <h2>Export activity</h2>
+        <button id="export" class="small">Export</button>
+      </div>
+      <p class="hint">Copies the last two weeks of decisions, cached verdicts and settings (without your API key) as JSON.</p>
+      <textarea id="export-out" rows="6" readonly hidden style="width:100%;font-family:ui-monospace,monospace;font-size:11px"></textarea>
+    </section>
+
     <div class="save">
       <button id="save" class="primary">Save</button>
       <button id="clear-cache">Re-check all videos</button>

@@ -163,5 +163,26 @@ $("clear-history").addEventListener("click", async () => {
   renderHistory();
 });
 
+// ---------- export ----------
+
+$("export").addEventListener("click", async () => {
+  const data = await api.storage.local.get(["stats", "verdicts", "settings"]);
+  if (data.settings) delete data.settings.jevKey;
+  const json = JSON.stringify(data);
+  const out = $("export-out");
+  out.value = json;
+  out.hidden = false;
+  out.focus();
+  out.select();
+  let copied = false;
+  try {
+    await navigator.clipboard.writeText(json);
+    copied = true;
+  } catch {
+    copied = document.execCommand?.("copy") ?? false;
+  }
+  $("export").textContent = copied ? "Copied" : "Select all + copy below";
+});
+
 load();
 renderHistory();
