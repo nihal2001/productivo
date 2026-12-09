@@ -22,7 +22,8 @@ test -d safari/build/Build/Products/Release/Productivo.app
 
 mkdir -p ~/Applications
 osascript -e 'quit app "Productivo"' 2>/dev/null && sleep 1 || true
-rm -rf ~/Applications/Productivo.app
-cp -R safari/build/Build/Products/Release/Productivo.app ~/Applications/
+# Update the installed app in place. Deleting it first, even briefly, can make Safari treat
+# the extension as uninstalled and erase its saved settings.
+rsync -a --delete safari/build/Build/Products/Release/Productivo.app/ ~/Applications/Productivo.app/
 open ~/Applications/Productivo.app
 echo "Installed ~/Applications/Productivo.app"
