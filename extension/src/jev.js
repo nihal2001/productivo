@@ -65,6 +65,7 @@ export function fillTemplate(template, video) {
 
 export function parseQuestions(text) {
   try {
+    if (typeof text === "string" && !text.trim()) throw new Error("Add at least one question");
     const q = typeof text === "string" ? JSON.parse(text) : text;
     if (!q || typeof q !== "object" || Array.isArray(q)) throw new Error("Questions must be an object");
     for (const [id, def] of Object.entries(q)) {
@@ -78,7 +79,8 @@ export function parseQuestions(text) {
 
 export function parseRules(text, questions) {
   try {
-    const rules = typeof text === "string" ? JSON.parse(text) : text;
+    // An empty box means no rules, not a JSON error.
+    const rules = typeof text === "string" ? (text.trim() ? JSON.parse(text) : []) : text;
     if (!Array.isArray(rules)) throw new Error("Rules must be a list");
     for (const r of rules) {
       if (!r?.question) throw new Error("Each rule needs a question");

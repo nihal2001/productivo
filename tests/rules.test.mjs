@@ -64,7 +64,7 @@ test("video hard rules", () => {
   assert.equal(heuristicVerdict(hardRules(meta({ title: "The Office S03E12 Full Episode" }), DEFAULTS).hint).verdict, "block");
 });
 
-import { evaluateRules, DEFAULT_RULES, parseRules, DEFAULT_QUESTIONS } from "../extension/src/jev.js";
+import { evaluateRules, DEFAULT_RULES, parseRules, parseQuestions, DEFAULT_QUESTIONS } from "../extension/src/jev.js";
 
 test("jev rules", () => {
   const tvClip = {
@@ -97,4 +97,10 @@ test("jev rules", () => {
   assert.ok(parseRules(DEFAULT_RULES, DEFAULT_QUESTIONS).rules);
   assert.match(parseRules([{ question: "nope", atLeast: 1 }], DEFAULT_QUESTIONS).error, /No question/);
   assert.match(parseRules([{ question: "format", atLeast: 0.5 }], DEFAULT_QUESTIONS).error, /"is" list/);
+
+  // An empty rules box saves as no rules instead of a JSON parse error.
+  assert.deepEqual(parseRules("", DEFAULT_QUESTIONS), { rules: [] });
+  assert.deepEqual(parseRules("  \n ", DEFAULT_QUESTIONS), { rules: [] });
+  assert.equal(evaluateRules(lecture, []).block, false);
+  assert.match(parseQuestions("").error, /at least one question/);
 });
